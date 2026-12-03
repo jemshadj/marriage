@@ -8,8 +8,8 @@ window.WEDDING = {
   /* ---------- Couple ---------- */
   groom: "Mishal",
   bride: "Reshma",
-  groomParents: "Son of Minhaj & Sameera",      // EXAMPLE
-  brideParents: "Daughter of Jalaludeen & Sajina Begam", // EXAMPLE
+  groomParents: "S/o Minhaj & Sameera",      // EXAMPLE
+  brideParents: "D/o Jalaludeen & Sajina Begam", // EXAMPLE
 
   /* ---------- Date & time (used by countdown, calendar and PDF) ---------- */
   eventName: "Nikah",
