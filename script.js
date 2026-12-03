@@ -109,25 +109,30 @@ $('#pdf').onclick = async e => {
     if (!window.jspdf) await loadScript('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js');
     const card = document.createElement('div');
     card.id = 'pdfCard';
-    card.innerHTML = `
+    card.innerHTML = `<div class="pdf-in">
       <p class="ar gold">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
       <p class="small">Wedding Invitation</p>
-      <p class="ar" style="font-size:30px">${W.verseArabic.split(' ').slice(0, 8).join(' ')} …</p>
+      <p class="ar pdf-verse">${W.verseArabic.split(' ').slice(0, 8).join(' ')} …</p>
       <p class="ref">${W.verseRef}</p>
       <p class="note">${W.invitationIntro}</p>
       <h1 class="names"><span>${W.groom}</span><i>&amp;</i><span>${W.bride}</span></h1>
       <div class="pdf-par">
-        <div><b>Groom’s family</b>${W.groomParents}</div>
-        <div><b>Bride’s family</b>${W.brideParents}</div>
+        <div><b>Groom’s family</b>${W.groomParents}<em>${W.groomAddress || ''}</em></div>
+        <div><b>Bride’s family</b>${W.brideParents}<em>${W.brideAddress || ''}</em></div>
       </div>
       <p class="small">${W.dateText}</p>
       <p>${W.eventName} · ${W.timeText}</p>
       <p class="big-text">${W.venueName}</p>
       <p class="note">${W.venueAddress}</p>
       <span id="pdfDir" class="pdf-btn">Get directions</span>
-      <p class="script">${W.closing}</p>`;
+      <p class="script">${W.closing}</p></div>`;
     document.body.appendChild(card);
     await document.fonts.ready;
+
+    // Keep everything on ONE A4 page: if the text is too long, shrink the font a little at a time
+    const inner = card.querySelector('.pdf-in');
+    let size = 22;
+    while (inner.offsetHeight > card.clientHeight - 128 && size > 12) card.style.fontSize = (--size) + 'px';
 
     // Find where the "Get directions" button sits so it can be a tappable link inside the PDF
     const box = card.getBoundingClientRect(), btnBox = $('#pdfDir').getBoundingClientRect();
@@ -137,7 +142,7 @@ $('#pdf').onclick = async e => {
 
     const canvas = await html2canvas(card, { scale: 2, backgroundColor: '#f7f4ec' });
     card.remove();
-    const pdf = new jspdf.jsPDF('p', 'mm', 'a4');
+    const pdf = new jspdf.jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4', compress: true });   // A4 = 210 x 297 mm
     pdf.addImage(canvas.toDataURL('image/jpeg', 0.95), 'JPEG', 0, 0, 210, 297);
     pdf.link(link.x, link.y, link.w, link.h, { url: $('#dir').href });   // tap in the PDF -> Google Maps directions
     pdf.save('Wedding-Invitation.pdf');

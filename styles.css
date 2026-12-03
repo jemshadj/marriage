@@ -26,6 +26,9 @@ body.lock{overflow:hidden}
 .script{font-family:'Pinyon Script',cursive;font-size:2.2rem;color:var(--gold);margin-top:1rem}
 .big-text{font-weight:600;font-size:1.35rem;color:var(--sage)}
 .gold{color:var(--gold)}.date{color:var(--sage)}
+.addr{display:block;margin-top:.35rem;font-size:.85rem;color:var(--muted);font-style:italic;line-height:1.35}
+.addr:empty,.pdf-par em:empty{display:none}
+.btns{display:flex;flex-wrap:wrap;justify-content:center}
 
 /* ===== Icons ===== */
 .ic{width:1.1em;height:1.1em;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.2em}
@@ -40,7 +43,7 @@ body.lock{overflow:hidden}
 .div::after{background:linear-gradient(270deg,transparent,var(--gold))}
 
 /* ===== Top section: names + countdown, with flowers above and a pale mosque below ===== */
-.hero{text-align:center;padding:3.6rem 1.2rem 7.5rem;
+.hero{text-align:center;padding:4.8rem 1.2rem 7.5rem;
   background:url(assets/mosque.webp) center bottom/min(100%,430px) auto no-repeat,
              url(assets/florals.webp) center top/min(100%,430px) auto no-repeat}
 .count{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem}
@@ -62,13 +65,14 @@ footer{padding:2rem 1.4rem 5rem;text-align:center}
 .btn.ghost{background:transparent;color:var(--sage)}
 .btn:active{transform:scale(.97)}
 
-/* ===== Cover ===== */
-#cover{position:fixed;inset:0;z-index:50;display:flex;justify-content:center;transition:opacity .8s,visibility .8s;
-  background:url(assets/mosque.webp) center bottom/min(100%,430px) auto no-repeat,
-             url(assets/florals.webp) center top/min(100%,430px) auto no-repeat,var(--bg)}
+/* ===== Cover: sage-tinted, arch frame, flowers at top AND bottom (differs from the next page) ===== */
+#cover{position:fixed;inset:0;z-index:50;display:flex;justify-content:center;align-items:center;transition:opacity .8s,visibility .8s;background:linear-gradient(180deg,#f6f2e7,#e8eee5)}
+#cover::before,#cover::after{content:"";position:absolute;left:50%;width:min(100%,430px);aspect-ratio:860/520;background:url(assets/florals.webp) center/100% 100% no-repeat;pointer-events:none}
+#cover::before{top:0;transform:translateX(-50%)}
+#cover::after{bottom:0;transform:translateX(-50%) scaleY(-1)}
 #cover.open{opacity:0;visibility:hidden}
-#cover .frame{width:100%;max-width:430px;margin:14px;background:rgba(247,244,236,.5);border:1px solid var(--gold);outline:1px solid var(--line);outline-offset:-8px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:1.5rem}
-#cover .btn{margin-top:1.6rem;animation:fade 2.4s ease-in-out infinite}
+#cover .frame{position:relative;z-index:1;width:calc(100% - 44px);max-width:386px;background:rgba(255,253,248,.72);border:1px solid var(--gold);outline:1px solid var(--line);outline-offset:-8px;border-radius:190px 190px 16px 16px;padding:3.6rem 1.2rem 2.2rem;text-align:center;display:flex;flex-direction:column;align-items:center}
+#cover .btn{margin-top:1.4rem;animation:fade 2.4s ease-in-out infinite}
 @keyframes fade{50%{opacity:.5}}
 
 /* ===== Music buttons ===== */
@@ -82,11 +86,35 @@ footer{padding:2rem 1.4rem 5rem;text-align:center}
 .rv.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}#cover .btn{animation:none}}
 
-/* ===== Hidden card that becomes the PDF ===== */
-#pdfCard{position:fixed;left:-9999px;top:0;width:794px;height:1123px;padding:70px;background:var(--bg);border:2px solid var(--gold);outline:1px solid var(--line);outline-offset:-14px;text-align:center;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:8px;font-size:22px;color:var(--ink)}
-#pdfCard .names{font-size:70px}#pdfCard .names i{font-size:38px}
-#pdfCard .ar{font-size:36px}
-.pdf-par{display:flex;gap:16px;width:100%;margin:6px 0}
-.pdf-par div{flex:1;border:1px solid var(--line);border-radius:12px;padding:10px 8px;background:#fff;font-size:20px;line-height:1.35}
-.pdf-par b{display:block;font:500 13px 'Jost',sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:4px}
-.pdf-btn{display:inline-block;margin-top:4px;padding:10px 28px;border-radius:999px;background:var(--sage);color:#fff;font:500 16px 'Jost',sans-serif;letter-spacing:.14em;text-transform:uppercase}
+/* ===== Hidden card that becomes the A4 PDF (794 x 1123 px = 210 x 297 mm). Sizes are in "em" so the script can shrink everything to fit one page ===== */
+#pdfCard{position:fixed;left:-9999px;top:0;width:794px;height:1123px;padding:64px;background:var(--bg);border:2px solid var(--gold);outline:1px solid var(--line);outline-offset:-14px;display:flex;font-size:22px;color:var(--ink);text-align:center}
+#pdfCard .pdf-in{margin:auto 0;width:100%;display:flex;flex-direction:column;align-items:center;gap:.35em}
+#pdfCard .names{font-size:3.2em;margin:0}#pdfCard .names i{font-size:.55em}
+#pdfCard .ar{font-size:1.6em}#pdfCard .pdf-verse{font-size:1.3em}
+#pdfCard .small{font-size:.8em;margin:0}#pdfCard .ref{font-size:.72em;margin:0}
+#pdfCard .note{margin:0}#pdfCard .big-text{font-size:1.4em}#pdfCard .script{font-size:2.3em;margin:0}
+.pdf-par{display:flex;gap:.7em;width:100%}
+.pdf-par div{flex:1;border:1px solid var(--line);border-radius:12px;padding:.5em .4em;background:#fff;font-size:.9em;line-height:1.35}
+.pdf-par b{display:block;font:500 .65em 'Jost',sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:.3em}
+.pdf-par em{display:block;font-size:.85em;color:var(--muted);margin-top:.3em}
+.pdf-btn{display:inline-block;padding:.5em 1.6em;border-radius:999px;background:var(--sage);color:#fff;font:500 .75em 'Jost',sans-serif;letter-spacing:.14em;text-transform:uppercase}
+
+/* ===== DESKTOP (screens 800px and wider): wider page, two-column cards ===== */
+@media (min-width:800px){
+  body{background:var(--bg);font-size:20px}
+  .page{max-width:1000px;display:grid;grid-template-columns:1fr 1fr;gap:1.4rem;padding:0 1.5rem 1rem;align-content:start}
+  .hero,.card.wide,footer{grid-column:1/-1}
+  .hero{padding:6rem 2rem 10rem;background-size:min(100%,860px) auto,min(100%,860px) auto}
+  .names.big{font-size:5.6rem}.names.mid{font-size:3.2rem}
+  .hero .count{max-width:520px;margin:0 auto}
+  .card{margin:0;padding:2.2rem 2rem;display:grid;justify-items:center;align-content:center}
+  .card.wide{padding:2.6rem 3rem}
+  .card .note{max-width:620px}.card .div{width:200px}
+  .two{width:100%;max-width:640px}
+  .verse{font-size:2rem;max-width:720px}
+  #cover::before,#cover::after{width:min(100%,860px)}
+  #cover .frame{max-width:520px;padding:4.6rem 2rem 2.6rem}
+  #cover .names{font-size:4.4rem}
+  #music{right:1.2rem}
+  footer{padding-bottom:4rem}
+}
