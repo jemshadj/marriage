@@ -20,13 +20,18 @@ Edit **`wedding.js`**. It contains all invitation content in one place:
 - Arabic Bismillah, transliteration, additional Arabic verse and dua
 - English translation and invitation wording
 - Wedding date and time
-- Venue, address and Google Maps link
+- Venue, address, Google Maps directions and downloadable calendar reminder
+- Background music file path and default volume
 - Bride and groom family details
 - RSVP message/link and closing blessing
 
 Arabic content is stored as normal Unicode strings. Replace the text inside the quotation marks with your preferred Arabic wording. Keep the date in `YYYY-MM-DD` format and time in 24-hour `HH:MM` format.
 
-The countdown uses the visitor's local time. After the cover is tapped, the full invitation is revealed. Sections animate into view as the guest scrolls.
+The entire cover is clickable. After it is tapped, the full invitation is revealed. The countdown appears directly below the main invitation, and sections animate into view as the guest scrolls. Guests can download a calendar reminder from “Save the Date”.
+
+### Add or change background music
+
+Upload an MP3 file to `assets/wedding-music.mp3`, then set `musicUrl` in `wedding.js` to that path. Change `musicVolume` between `0` and `1` for the starting volume. Guests can play/pause the music and adjust its volume. Browsers require a user gesture before audio can play.
 
 ## Files
 
