@@ -3,98 +3,102 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f8f5ef">
+  <meta name="theme-color" content="#f6f4eb">
   <meta name="description" content="A wedding invitation. Join us as we celebrate a beautiful new beginning.">
   <title>Wedding Invitation</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@400;500;600&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <script src="wedding.js" defer></script>
   <script src="script.js" defer></script>
 </head>
-<body>
-  <div class="page-shell">
+<body class="cover-active">
+  <section class="invitation-cover" id="invitation-cover" aria-label="Wedding invitation cover">
+    <div class="cover-photo"></div>
+    <div class="cover-wash"></div>
+    <div class="cover-frame"></div>
+    <div class="cover-content">
+      <p class="cover-arabic" id="cover-arabic" lang="ar" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+      <p class="cover-transliteration" id="cover-transliteration">Bismillāhir-Raḥmānir-Raḥīm</p>
+      <div class="cover-ornament" aria-hidden="true"><span></span><b>◇</b><span></span></div>
+      <p class="cover-label" id="cover-label">WEDDING INVITATION</p>
+      <h1 class="cover-names"><span id="cover-partner-one">Faris</span><i id="cover-ampersand">&</i><span id="cover-partner-two">Amira</span></h1>
+      <p class="cover-date" id="cover-date">27 DECEMBER 2026</p>
+      <button class="open-invitation" id="open-invitation" type="button" aria-label="Open wedding invitation">
+        <span class="envelope-icon" aria-hidden="true">✉</span>
+        <span class="open-caption" id="open-caption">TAP TO OPEN INVITATION</span>
+      </button>
+    </div>
+    <p class="cover-bottom-note" id="cover-bottom-note">WITH LOVE & GRATITUDE</p>
+  </section>
+
+  <div class="invitation-site" id="invitation-site" aria-hidden="true">
     <header class="site-header">
-      <a class="brand" href="#home" aria-label="Wedding home"><span class="brand-mark">✳</span><span id="brand-label">The Wedding</span></a>
+      <a class="brand" href="#home"><span class="brand-mark">✳</span><span id="brand-label">Faris & Amira</span></a>
       <button class="menu-toggle" id="menu-toggle" aria-label="Open navigation" aria-expanded="false">☰</button>
       <nav class="main-nav" id="main-nav">
         <a href="#story">Our story</a><a href="#details">The details</a><a href="#families">Families</a><a class="nav-cta" href="#rsvp">RSVP</a>
       </nav>
     </header>
 
-    <main>
-      <section class="hero" id="home">
-        <div class="hero-image" role="img" aria-label="Romantic wedding floral arrangement"></div>
-        <div class="hero-shade"></div>
+    <main id="home">
+      <section class="hero">
+        <div class="hero-image"></div><div class="hero-shade"></div>
         <div class="hero-content">
           <p class="eyebrow light" id="hero-kicker">WITH JOY IN OUR HEARTS</p>
-          <p class="bismillah" id="bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
-          <p class="hero-intro">Together with our families,</p>
-          <p class="hero-intro">we invite you to celebrate the wedding of</p>
-          <h1><span id="partner-one">Your Name</span><i>&</i><span id="partner-two">Your Partner</span></h1>
+          <p class="hero-arabic" id="hero-arabic" lang="ar" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+          <p class="hero-intro">Together with our families,</p><p class="hero-intro">we invite you to celebrate the wedding of</p>
+          <h2><span id="hero-partner-one">Faris</span><i>&</i><span id="hero-partner-two">Amira</span></h2>
           <div class="hero-rule"><span>✦</span></div>
-          <p class="hero-date" id="hero-date">YOUR WEDDING DATE</p>
+          <p class="hero-date" id="hero-date">27 DECEMBER 2026</p>
           <a class="light-button" href="#details">EXPLORE THE INVITATION <span>↓</span></a>
         </div>
-        <div class="hero-side-note">TWO HEARTS · ONE PROMISE · IN SHA ALLAH</div>
       </section>
 
-      <section class="intro section" id="story">
+      <section class="intro section reveal" id="story">
         <p class="eyebrow">A NEW CHAPTER BEGINS</p>
+        <p class="intro-arabic" id="intro-arabic" lang="ar" dir="rtl">وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا</p>
+        <p class="intro-translation" id="intro-translation">And among His signs is that He created for you spouses from among yourselves.</p>
         <h2>Alhamdulillah, <em>our forever</em><br>starts here.</h2>
         <p class="section-copy" id="invitation-message">With gratitude to Allah and love in our hearts, we would be honoured to have you with us as we begin this beautiful journey together.</p>
         <div class="ornament">✳ <span>✧</span> ✳</div>
       </section>
 
-      <section class="countdown-band">
+      <section class="countdown-band reveal" id="countdown-section">
         <div class="countdown-heading"><p class="eyebrow light">COUNTING DOWN TO OUR BIG DAY</p><h2 id="countdown-title">The celebration is getting closer</h2></div>
         <div class="countdown" aria-label="Wedding countdown">
-          <div><strong id="days">00</strong><span>DAYS</span></div><b>:</b>
-          <div><strong id="hours">00</strong><span>HOURS</span></div><b>:</b>
-          <div><strong id="minutes">00</strong><span>MINUTES</span></div><b>:</b>
-          <div><strong id="seconds">00</strong><span>SECONDS</span></div>
+          <div><strong id="days">00</strong><span>DAYS</span></div><b>:</b><div><strong id="hours">00</strong><span>HOURS</span></div><b>:</b><div><strong id="minutes">00</strong><span>MINUTES</span></div><b>:</b><div><strong id="seconds">00</strong><span>SECONDS</span></div>
         </div>
       </section>
 
-      <section class="details section" id="details">
-        <p class="eyebrow">SAVE THE DATE</p>
-        <h2>A day to <em>remember</em></h2>
+      <section class="details section reveal" id="details">
+        <p class="eyebrow">SAVE THE DATE</p><h2>A day to <em>remember</em></h2>
         <div class="detail-grid">
-          <article class="detail-card date-card">
-            <div class="detail-icon">✧</div><p class="eyebrow">THE WEDDING DAY</p>
-            <h3 id="event-date">Your date here</h3><p id="event-time">Your time here</p>
-            <div class="thin-line"></div><p class="muted">We can't wait to celebrate with you.</p>
-          </article>
-          <article class="detail-card venue-card">
-            <div class="detail-icon">⌖</div><p class="eyebrow">THE VENUE</p>
-            <h3 id="venue-name">Venue name</h3><p id="venue-address">Venue address</p>
-            <div class="thin-line"></div><a class="text-link" id="map-link" href="#" target="_blank" rel="noopener">GET DIRECTIONS ↗</a>
-          </article>
+          <article class="detail-card"><div class="detail-icon">✧</div><p class="eyebrow">THE WEDDING DAY</p><h3 id="event-date">Sunday, 27 December 2026</h3><p id="event-time">Time to be announced</p><div class="thin-line"></div><p class="muted">We can't wait to celebrate with you.</p></article>
+          <article class="detail-card"><div class="detail-icon">⌖</div><p class="eyebrow">THE VENUE</p><h3 id="venue-name">Your wedding venue</h3><p id="venue-address">Your venue address</p><div class="thin-line"></div><a class="text-link" id="map-link" href="#" target="_blank" rel="noopener">GET DIRECTIONS ↗</a></article>
         </div>
       </section>
 
-      <section class="families section" id="families">
-        <p class="eyebrow">TWO FAMILIES, ONE CELEBRATION</p>
-        <h2>With the blessings<br>of our <em>families</em></h2>
+      <section class="families section reveal" id="families">
+        <p class="eyebrow">TWO FAMILIES, ONE CELEBRATION</p><h2>With the blessings<br>of our <em>families</em></h2>
         <div class="family-grid">
-          <article class="family-card"><span class="family-flower">❀</span><p class="eyebrow">THE GROOM</p><h3 id="groom-name">Groom's name</h3><p class="family-parents" id="groom-parents">Son of [Parents' names]</p><p class="family-address" id="groom-address">Family address</p></article>
-          <article class="family-card"><span class="family-flower">❀</span><p class="eyebrow">THE BRIDE</p><h3 id="bride-name">Bride's name</h3><p class="family-parents" id="bride-parents">Daughter of [Parents' names]</p><p class="family-address" id="bride-address">Family address</p></article>
+          <article class="family-card"><span class="family-flower">❀</span><p class="eyebrow">THE GROOM</p><h3 id="groom-name">Groom's name</h3><p class="family-parents" id="groom-parents"></p><p class="family-address" id="groom-address"></p></article>
+          <article class="family-card"><span class="family-flower">❀</span><p class="eyebrow">THE BRIDE</p><h3 id="bride-name">Bride's name</h3><p class="family-parents" id="bride-parents"></p><p class="family-address" id="bride-address"></p></article>
         </div>
       </section>
 
-      <section class="quote-section">
-        <div class="quote-inner"><p class="eyebrow light">A PRAYER FOR OUR JOURNEY</p><div class="quote-mark">“</div><blockquote id="dua-text">Our Lord, grant us from among our spouses and offspring comfort to our eyes and make us an example for the righteous.</blockquote><p class="quote-source" id="dua-source">QUR'AN · SURAH AL-FURQAN 25:74</p></div>
+      <section class="quote-section reveal">
+        <div class="quote-inner"><p class="eyebrow light">A PRAYER FOR OUR JOURNEY</p><p class="dua-arabic" id="dua-arabic" lang="ar" dir="rtl">رَبَّنَا هَبْ لَنَا مِنْ أَزْوَاجِنَا وَذُرِّيَّاتِنَا قُرَّةَ أَعْيُنٍ</p><div class="quote-mark">“</div><blockquote id="dua-text">Our Lord, grant us from among our spouses and offspring comfort to our eyes and make us an example for the righteous.</blockquote><p class="quote-source" id="dua-source">QUR'AN · SURAH AL-FURQAN 25:74</p></div>
       </section>
 
-      <section class="rsvp section" id="rsvp">
+      <section class="rsvp section reveal" id="rsvp">
         <p class="eyebrow">YOUR PRESENCE IS OUR PRESENT</p><h2>Celebrate <em>with us</em></h2>
         <p class="section-copy" id="rsvp-message">Your prayers and presence would mean the world to us. Please let us know if you can join.</p>
         <a class="primary-button" id="rsvp-link" href="mailto:hello@example.com?subject=Wedding%20RSVP">KINDLY RSVP <span>↗</span></a>
       </section>
     </main>
-
-    <footer class="site-footer"><div class="footer-flower">✳</div><p>MADE WITH LOVE & GRATITUDE TO ALLAH</p><h2 id="footer-names">Your Name & Your Partner</h2><small>May Allah bless this union with love, mercy and barakah. Ameen.</small><div class="footer-bottom"><span id="footer-year">© 2026</span><a href="#home">BACK TO TOP ↑</a></div></footer>
+    <footer class="site-footer"><div class="footer-flower">✳</div><p>MADE WITH LOVE & GRATITUDE TO ALLAH</p><h2 id="footer-names">Faris & Amira</h2><small id="footer-blessing">May Allah bless this union with love, mercy and barakah. Ameen.</small><div class="footer-bottom"><span id="footer-year"></span><a href="#home">BACK TO TOP ↑</a></div></footer>
   </div>
 </body>
 </html>
