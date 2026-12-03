@@ -8,9 +8,9 @@ window.WEDDING = {
   /* ---------- Couple ---------- */
   groom: "Mishal",
   bride: "Reshma",
-  groomParents: "S/o Minhaj & Sameera",      // EXAMPLE
-  brideParents: "D/o Jalaludeen & Sajina Begam", // EXAMPLE
-  groomAddress: "Chalakkudy",   // type the groom's home address here (leave "" to hide it)
+  groomParents: "S/o M. K. Minhaj & Dr. P. A. Sherina ",      // EXAMPLE
+  brideParents: "D/o Jalaludeen M & Sajina Begam A", // EXAMPLE
+  groomAddress: "Muthalper House, Palace Road, Chalakudy",   // type the groom's home address here (leave "" to hide it)
   brideAddress: "Baithul Noor, E K Nagar, Illiyamkadu, Peruvemba",   // type the bride's home address here (leave "" to hide it)
 
   /* ---------- Date & time (used by countdown, calendar and PDF) ---------- */
