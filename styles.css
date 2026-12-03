@@ -83,6 +83,10 @@ footer{padding:2rem 1.4rem 5rem;text-align:center}
 @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}#cover .btn{animation:none}}
 
 /* ===== Hidden card that becomes the PDF ===== */
-#pdfCard{position:fixed;left:-9999px;top:0;width:794px;height:1123px;padding:70px;background:var(--bg);border:2px solid var(--gold);outline:1px solid var(--line);outline-offset:-14px;text-align:center;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px;font-size:26px;color:var(--ink)}
-#pdfCard .names{font-size:92px}#pdfCard .names i{font-size:48px}
-#pdfCard .ar{font-size:42px}
+#pdfCard{position:fixed;left:-9999px;top:0;width:794px;height:1123px;padding:70px;background:var(--bg);border:2px solid var(--gold);outline:1px solid var(--line);outline-offset:-14px;text-align:center;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:8px;font-size:22px;color:var(--ink)}
+#pdfCard .names{font-size:70px}#pdfCard .names i{font-size:38px}
+#pdfCard .ar{font-size:36px}
+.pdf-par{display:flex;gap:16px;width:100%;margin:6px 0}
+.pdf-par div{flex:1;border:1px solid var(--line);border-radius:12px;padding:10px 8px;background:#fff;font-size:20px;line-height:1.35}
+.pdf-par b{display:block;font:500 13px 'Jost',sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:4px}
+.pdf-btn{display:inline-block;margin-top:4px;padding:10px 28px;border-radius:999px;background:var(--sage);color:#fff;font:500 16px 'Jost',sans-serif;letter-spacing:.14em;text-transform:uppercase}
