@@ -1,106 +1,290 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f6f4eb">
-  <meta name="description" content="A wedding invitation. Join us as we celebrate a beautiful new beginning.">
-  <title>Wedding Invitation</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@400;500;600&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
-  <script src="wedding.js" defer></script>
-  <script src="script.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nikah Invitation</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cinzel:wght@400;600&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#b8862f;--goldD:#8a6420;--ink:#3b2412;--em:#0b5d4f;--wine:#7a1236;--ivory:#fffaf0;
+--pat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Cg fill='none' stroke='%23b8862f' stroke-opacity='.2'%3E%3Crect x='20' y='20' width='40' height='40'/%3E%3Crect x='20' y='20' width='40' height='40' transform='rotate(45 40 40)'/%3E%3Ccircle cx='40' cy='40' r='11'/%3E%3C/g%3E%3C/svg%3E")}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--ivory);color:var(--ink);font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-weight:600;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;background:var(--pat),url(bg.jpg) center/cover;z-index:0;pointer-events:none}
+body.lock{overflow:hidden}
+canvas#fx{position:fixed;inset:0;z-index:50;pointer-events:none}
+section{position:relative;z-index:2;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:5rem 1.2rem}
+.gold{background:linear-gradient(100deg,#7a5518,#c99a35,#e0b95a,#a8761f,#7a5518);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
+@keyframes shine{to{background-position:-250% 0}}
+.ar{font-family:'Amiri',serif;direction:rtl;line-height:2.1}
+.cz{font-family:'Cinzel',serif;letter-spacing:.25em;text-transform:uppercase;font-size:.85rem;color:var(--goldD)}
+.script{font-family:'Great Vibes',cursive;font-size:clamp(3.4rem,13vw,8rem);line-height:1.05;font-weight:400}
+.amp{font-family:'Great Vibes',cursive;font-size:clamp(2rem,7vw,4rem);color:var(--wine);display:block;animation:pulse 3s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.18);text-shadow:0 0 22px rgba(184,134,47,.7)}}
+.rv{opacity:0;transform:translateY(50px) scale(.96);transition:1.2s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+.line{width:min(320px,70%);height:1px;margin:1.6rem auto;background:linear-gradient(90deg,transparent,var(--gold),transparent);position:relative}
+.line::after{content:"✦";position:absolute;left:50%;top:50%;transform:translate(-50%,-52%);background:#fffaf0;padding:0 .6rem;color:var(--gold)}
+#gate{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;text-align:center}
+#gate .h{position:absolute;top:0;bottom:0;width:50.2%;transition:transform 1.6s cubic-bezier(.77,0,.18,1);border:0 solid var(--gold)}
+#gate .l{left:0;border-right-width:3px;background:var(--pat),linear-gradient(rgba(255,250,240,.6),rgba(255,250,240,.3)),url(hero.jpg) left bottom/200% auto,#fbefd0}
+#gate .r{right:0;border-left-width:3px;background:var(--pat),linear-gradient(rgba(255,250,240,.6),rgba(255,250,240,.3)),url(hero.jpg) right bottom/200% auto,#fbefd0}
+#gate.open .l{transform:translateX(-101%)}#gate.open .r{transform:translateX(101%)}
+#gate .c{position:relative;z-index:2;transition:.6s;padding:2rem}
+#gate.open .c{opacity:0;transform:scale(1.4)}
+#gate.gone{display:none}
+#seal{margin-top:2rem;width:120px;height:120px;border-radius:50%;border:2px solid var(--goldD);background:radial-gradient(circle,#a3204c,var(--wine));color:#f6dc8a;font-family:'Cinzel',serif;font-size:.8rem;letter-spacing:.2em;cursor:pointer;box-shadow:0 0 0 8px rgba(184,134,47,.2),0 10px 40px rgba(122,18,54,.4);animation:beat 2s infinite}
+@keyframes beat{50%{transform:scale(1.09);box-shadow:0 0 0 18px rgba(184,134,47,.1),0 10px 60px rgba(122,18,54,.55)}}
+#top{background:linear-gradient(rgba(255,250,240,.15),rgba(255,250,240,0) 50%),url(hero.jpg) center bottom/cover no-repeat;padding-bottom:12rem;box-shadow:0 30px 60px -20px rgba(138,100,32,.35)}
+.star{position:absolute;width:min(130vw,900px);opacity:.35;animation:spin 90s linear infinite;z-index:-1;top:50%;margin-top:calc(min(130vw,900px)/-2 - 6rem)}
+.star.b{animation-direction:reverse;animation-duration:140s;opacity:.2}
+@keyframes spin{to{transform:rotate(360deg)}}
+.arch{border:2px solid var(--gold);border-radius:240px 240px 12px 12px;padding:3.2rem 1.6rem 2.5rem;max-width:620px;width:100%;background:rgba(255,250,240,.78);backdrop-filter:blur(8px);box-shadow:0 0 0 7px rgba(184,134,47,.15),0 25px 80px rgba(122,84,24,.3),inset 0 0 60px rgba(230,196,108,.25);position:relative}
+.arch::before{content:"";position:absolute;inset:10px;border:1px solid rgba(184,134,47,.5);border-radius:230px 230px 6px 6px;pointer-events:none}
+.bis{font-size:clamp(1.7rem,6vw,2.6rem)}
+.date{margin-top:1.4rem;font-family:'Cinzel',serif;letter-spacing:.2em;font-size:clamp(.9rem,3vw,1.2rem);color:var(--wine)}
+.scroll{position:absolute;bottom:1.5rem;color:var(--goldD);animation:bob 2s infinite;font-size:.8rem;letter-spacing:.3em;font-family:'Cinzel',serif}
+@keyframes bob{50%{transform:translateY(10px)}}
+.card{max-width:640px;width:100%;padding:2.4rem 1.6rem;border:1px solid rgba(184,134,47,.6);border-radius:18px;background:rgba(255,252,243,.84);backdrop-filter:blur(6px);box-shadow:0 20px 60px rgba(122,84,24,.2),inset 0 0 0 6px rgba(255,255,255,.5),inset 0 0 0 7px rgba(184,134,47,.25);transition:transform .15s}
+.verse{font-size:clamp(1.5rem,5.2vw,2.3rem)}
+.tr{font-style:italic;margin-top:1rem}
+.ref{margin-top:1rem;display:inline-block;padding:.35rem 1.2rem;border:1px solid var(--gold);border-radius:30px}
+.par{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1.6rem}
+.par div{padding:1rem;border:1px dashed rgba(184,134,47,.7);border-radius:12px;background:rgba(255,255,255,.5)}
+.par b{display:block;color:var(--wine);font-family:'Cinzel',serif;font-size:.8rem;letter-spacing:.2em;margin-bottom:.3rem}
+@media(max-width:480px){.par,.ev{grid-template-columns:1fr}}
+.cd{display:grid;grid-template-columns:repeat(4,1fr);gap:.7rem;max-width:560px;width:100%;margin-top:1.8rem}
+.cd div{padding:1.1rem .3rem;border-radius:14px;border:1px solid var(--gold);background:linear-gradient(180deg,#fffdf6,#f6e7c0);box-shadow:0 10px 30px rgba(138,100,32,.25)}
+.cd b{display:block;font-family:'Cinzel',serif;font-size:clamp(1.6rem,8vw,3rem);color:var(--wine);font-weight:600}
+.cd small{font-family:'Cinzel',serif;font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;color:var(--goldD)}
+.tick{animation:tk .5s}@keyframes tk{from{transform:translateY(-12px);opacity:0}}
+.btn{display:inline-flex;align-items:center;gap:.6rem;margin:.5rem;padding:.9rem 1.8rem;border-radius:40px;border:1px solid var(--goldD);background:linear-gradient(120deg,#c99a35,#f0d27a,#b8862f);color:#2b1a00;font-family:'Cinzel',serif;font-weight:600;font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;cursor:pointer;position:relative;overflow:hidden;transition:.3s}
+.btn::after{content:"";position:absolute;top:0;left:-80%;width:50%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.8),transparent);transform:skewX(-20deg);animation:sw 3.2s infinite}
+@keyframes sw{to{left:150%}}
+.btn:hover{transform:translateY(-4px) scale(1.04);box-shadow:0 10px 30px rgba(138,100,32,.45)}
+.btn.o{background:rgba(255,255,255,.75);color:var(--wine)}
+.ev{display:grid;grid-template-columns:1fr;gap:1rem;margin:1.5rem 0}
+.ev div{padding:1rem;border-radius:12px;background:rgba(255,255,255,.6);border:1px solid rgba(184,134,47,.45)}
+.ev h4{font-family:'Great Vibes',cursive;font-size:2.2rem;color:var(--wine);font-weight:400}
+iframe{width:100%;height:260px;border:2px solid var(--gold);border-radius:14px;margin:1rem 0}
+#mp{position:fixed;right:14px;bottom:14px;z-index:90;display:flex;gap:.5rem}
+#mp button,#mp label{width:50px;height:50px;border-radius:50%;border:1px solid var(--gold);background:#fffaf0;color:var(--wine);font-size:1.3rem;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 6px 20px rgba(138,100,32,.4)}
+#mp.on #pl{animation:beat 1.4s infinite}
+footer{position:relative;z-index:2;text-align:center;padding:3rem 1rem 5rem;color:var(--wine)}
+#pdfCard{position:fixed;left:-10000px;top:0;width:794px;height:1123px;padding:60px;text-align:center;color:var(--ink);background:var(--pat),radial-gradient(circle at 50% 25%,#fffdf5,#f3e2b6 85%);border:14px double #b8862f;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px}
+#pdfCard .script{font-size:78px}
+#pdfCard p{font-size:23px;line-height:1.5}
+#pdfCard [style*="color"]{color:var(--wine)!important}
+#pdfCard .script{color:var(--goldD)!important}
+</style>
 </head>
-<body class="cover-active">
-  <section class="invitation-cover" id="invitation-cover" aria-label="Tap anywhere to open the wedding invitation">
-    <div class="cover-photo"></div>
-    <div class="cover-wash"></div>
-    <div class="cover-frame"></div>
-    <div class="cover-content">
-      <p class="cover-arabic" id="cover-arabic" lang="ar" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
-      <p class="cover-transliteration" id="cover-transliteration">Bismillāhir-Raḥmānir-Raḥīm</p>
-      <div class="cover-ornament" aria-hidden="true"><span></span><b>◇</b><span></span></div>
-      <p class="cover-label" id="cover-label">WEDDING INVITATION</p>
-      <h1 class="cover-names"><span id="cover-partner-one">Faris</span><i id="cover-ampersand">&</i><span id="cover-partner-two">Amira</span></h1>
-      <p class="cover-date" id="cover-date">27 DECEMBER 2026</p>
-      <button class="open-invitation" id="open-invitation" type="button" aria-label="Open wedding invitation">
-        <span class="envelope-icon" aria-hidden="true">✉</span>
-        <span class="open-caption" id="open-caption">TAP TO OPEN INVITATION</span>
-      </button>
-    </div>
-    <p class="cover-bottom-note" id="cover-bottom-note">WITH LOVE & GRATITUDE</p>
-  </section>
+<body class="lock">
+<canvas id="fx"></canvas>
 
-  <div class="invitation-site" id="invitation-site" aria-hidden="true">
-    <audio id="background-music" loop preload="none"></audio>
-    <div class="music-control" id="music-control" hidden><button type="button" id="music-toggle" aria-label="Play background music" aria-pressed="false"><span id="music-icon">♫</span><span id="music-label">PLAY MUSIC</span></button><label class="volume-control" for="music-volume"><span>VOL</span><input id="music-volume" type="range" min="0" max="1" step="0.05" value="0.25"></label></div>
-    <header class="site-header">
-      <a class="brand" href="#home"><span class="brand-mark">✳</span><span id="brand-label">Faris & Amira</span></a>
-      <button class="menu-toggle" id="menu-toggle" aria-label="Open navigation" aria-expanded="false">☰</button>
-      <nav class="main-nav" id="main-nav">
-        <a href="#story">Our story</a><a href="#details">The details</a><a href="#families">Families</a><a class="nav-cta" href="#rsvp">RSVP</a>
-      </nav>
-    </header>
-
-    <main id="home">
-      <section class="hero">
-        <div class="hero-image"></div><div class="hero-shade"></div>
-        <div class="hero-content">
-          <p class="eyebrow light" id="hero-kicker">WITH JOY IN OUR HEARTS</p>
-          <p class="hero-arabic" id="hero-arabic" lang="ar" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
-          <p class="hero-intro">Together with our families,</p><p class="hero-intro">we invite you to celebrate the wedding of</p>
-          <h2><span id="hero-partner-one">Faris</span><i>&</i><span id="hero-partner-two">Amira</span></h2>
-          <div class="hero-rule"><span>✦</span></div>
-          <p class="hero-date" id="hero-date">27 DECEMBER 2026</p>
-          <a class="light-button" href="#details">EXPLORE THE INVITATION <span>↓</span></a>
-        </div>
-      </section>
-
-      <section class="countdown-band reveal" id="countdown-section">
-        <div class="countdown-heading"><p class="eyebrow light">COUNTING DOWN TO OUR BIG DAY</p><h2 id="countdown-title">The celebration is getting closer</h2></div>
-        <div class="countdown" aria-label="Wedding countdown">
-          <div><strong id="days">00</strong><span>DAYS</span></div><b>:</b><div><strong id="hours">00</strong><span>HOURS</span></div><b>:</b><div><strong id="minutes">00</strong><span>MINUTES</span></div><b>:</b><div><strong id="seconds">00</strong><span>SECONDS</span></div>
-        </div>
-      </section>
-      <section class="intro section reveal" id="story">
-        <p class="eyebrow">A NEW CHAPTER BEGINS</p>
-        <p class="intro-arabic" id="intro-arabic" lang="ar" dir="rtl">وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا</p>
-        <p class="intro-translation" id="intro-translation">And among His signs is that He created for you spouses from among yourselves.</p>
-        <h2>Alhamdulillah, <em>our forever</em><br>starts here.</h2>
-        <p class="section-copy" id="invitation-message">With gratitude to Allah and love in our hearts, we would be honoured to have you with us as we begin this beautiful journey together.</p>
-        <div class="ornament">✳ <span>✧</span> ✳</div>
-      </section>
-
-
-      <section class="details section reveal" id="details">
-        <p class="eyebrow">SAVE THE DATE</p><h2>A day to <em>remember</em></h2>
-        <div class="detail-grid">
-          <article class="detail-card"><div class="detail-icon">✧</div><p class="eyebrow">THE WEDDING DAY</p><h3 id="event-date">Sunday, 27 December 2026</h3><p id="event-time">Time to be announced</p><div class="thin-line"></div><p class="muted">We can't wait to celebrate with you.</p><button class="calendar-button" id="calendar-button" type="button">SAVE THE DATE ↧</button></article>
-          <article class="detail-card"><div class="detail-icon">⌖</div><p class="eyebrow">THE VENUE</p><h3 id="venue-name">Your wedding venue</h3><p id="venue-address">Your venue address</p><div class="thin-line"></div><a class="text-link" id="map-link" href="#" target="_blank" rel="noopener">GET DIRECTIONS ↗</a></article>
-        </div>
-      </section>
-
-      <section class="families section reveal" id="families">
-        <p class="eyebrow">TWO FAMILIES, ONE CELEBRATION</p><h2>With the blessings<br>of our <em>families</em></h2>
-        <div class="family-grid">
-          <article class="family-card"><span class="family-flower">❀</span><p class="eyebrow">THE GROOM</p><h3 id="groom-name">Groom's name</h3><p class="family-parents" id="groom-parents"></p><p class="family-address" id="groom-address"></p></article>
-          <article class="family-card"><span class="family-flower">❀</span><p class="eyebrow">THE BRIDE</p><h3 id="bride-name">Bride's name</h3><p class="family-parents" id="bride-parents"></p><p class="family-address" id="bride-address"></p></article>
-        </div>
-      </section>
-
-      <section class="quote-section reveal">
-        <div class="quote-inner"><p class="eyebrow light">A PRAYER FOR OUR JOURNEY</p><p class="dua-arabic" id="dua-arabic" lang="ar" dir="rtl">رَبَّنَا هَبْ لَنَا مِنْ أَزْوَاجِنَا وَذُرِّيَّاتِنَا قُرَّةَ أَعْيُنٍ</p><div class="quote-mark">“</div><blockquote id="dua-text">Our Lord, grant us from among our spouses and offspring comfort to our eyes and make us an example for the righteous.</blockquote><p class="quote-source" id="dua-source">QUR'AN · SURAH AL-FURQAN 25:74</p></div>
-      </section>
-
-      <section class="rsvp section reveal" id="rsvp">
-        <p class="eyebrow">YOUR PRESENCE IS OUR PRESENT</p><h2>Celebrate <em>with us</em></h2>
-        <p class="section-copy" id="rsvp-message">Your prayers and presence would mean the world to us. Please let us know if you can join.</p>
-        <a class="primary-button" id="rsvp-link" href="mailto:hello@example.com?subject=Wedding%20RSVP">KINDLY RSVP <span>↗</span></a>
-      </section>
-    </main>
-    <footer class="site-footer"><div class="footer-flower">✳</div><p>MADE WITH LOVE & GRATITUDE TO ALLAH</p><h2 id="footer-names">Faris & Amira</h2><small id="footer-blessing">May Allah bless this union with love, mercy and barakah. Ameen.</small><div class="footer-bottom"><span id="footer-year"></span><a href="#home">BACK TO TOP ↑</a></div></footer>
+<!-- GATE -->
+<div id="gate">
+  <div class="h l"></div><div class="h r"></div>
+  <div class="c">
+    <div class="ar gold" style="font-size:3rem">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+    <p class="cz" style="margin-top:1rem">You are cordially invited</p>
+    <button id="seal">OPEN</button>
   </div>
+</div>
+
+<!-- HERO -->
+<section id="top">
+  <svg class="star" viewBox="-100 -100 200 200" fill="none" stroke="#b8862f" stroke-width=".5"><g id="st"><rect x="-60" y="-60" width="120" height="120"/><rect x="-60" y="-60" width="120" height="120" transform="rotate(45)"/><circle r="85"/><circle r="64"/><circle r="40"/><path d="M0-95V95M-95 0H95M-67-67L67 67M-67 67L67-67"/></g></svg>
+  <svg class="star b" viewBox="-100 -100 200 200" fill="none" stroke="#b8862f" stroke-width=".4"><use href="#st" transform="rotate(22.5)"/></svg>
+  <div class="arch rv">
+    <div class="ar gold bis">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+    <p class="cz" style="margin-top:1rem">Nikah Invitation</p>
+    <div class="line"></div>
+    <div class="script gold" data-k="groom"></div>
+    <span class="amp">&amp;</span>
+    <div class="script gold" data-k="bride"></div>
+    <div class="date" data-k="dateText"></div>
+  </div>
+  <div class="scroll">SCROLL ↓</div>
+</section>
+
+<!-- QURAN -->
+<section>
+  <div class="card rv tilt">
+    <p class="cz">Words of Allah</p><div class="line"></div>
+    <p class="ar verse gold">وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً ۚ إِنَّ فِي ذَٰلِكَ لَآيَاتٍ لِّقَوْمٍ يَتَفَكَّرُونَ</p>
+    <p class="tr">“And among His signs is that He created for you spouses from among yourselves, that you may find tranquillity in them, and He placed between you love and mercy. Indeed, in that are signs for people who reflect.”</p>
+    <span class="ref cz">Surah Ar-Rum · 30 : 21</span>
+  </div>
+</section>
+
+<!-- INVITATION -->
+<section>
+  <div class="card rv tilt">
+    <p class="ar gold" style="font-size:1.8rem">السلام عليكم ورحمة الله وبركاته</p>
+    <p class="cz" style="margin-top:.4rem">Assalamu Alaikum Warahmatullahi Wabarakatuhu</p>
+    <div class="line"></div>
+    <p>With the grace of Almighty Allah and the blessings of our elders, we joyfully invite you and your family to grace the <b class="gold">Nikah ceremony</b> of our beloved</p>
+    <div class="script gold" style="font-size:3.2rem;margin-top:.8rem"><span data-k="groom"></span> &amp; <span data-k="bride"></span></div>
+    <div class="par">
+      <div><b>GROOM’S FAMILY</b><span data-k="groomParents"></span></div>
+      <div><b>BRIDE’S FAMILY</b><span data-k="brideParents"></span></div>
+    </div>
+    <p style="margin-top:1.6rem;font-style:italic">Your presence and heartfelt duas will make our happiness complete. May Allah bless them with barakah, love and mercy. Ameen.</p>
+  </div>
+</section>
+
+<!-- COUNTDOWN -->
+<section>
+  <p class="cz rv">Counting every moment</p>
+  <h2 class="script gold rv" style="font-size:clamp(2.8rem,10vw,5rem)">Until We Celebrate</h2>
+  <div class="cd rv" id="cd">
+    <div><b id="d">0</b><small>Days</small></div><div><b id="h">0</b><small>Hours</small></div>
+    <div><b id="m">0</b><small>Mins</small></div><div><b id="s">0</b><small>Secs</small></div>
+  </div>
+  <p id="cdMsg" class="gold script" style="margin-top:1.5rem;font-size:2.6rem"></p>
+</section>
+
+<!-- VENUE -->
+<section>
+  <div class="card rv tilt">
+    <p class="cz">The Celebration</p>
+    <div class="ev">
+      <div><h4>Nikah</h4><span data-k="nikahTime"></span></div>
+    </div>
+    <p class="gold" style="font-family:'Cinzel',serif;font-size:1.3rem" data-k="dateText"></p>
+    <div class="line"></div>
+    <p class="cz">Venue</p>
+    <h3 class="gold" style="font-family:'Cinzel',serif;margin:.5rem 0;font-size:1.5rem" data-k="venue"></h3>
+    <p data-k="address"></p>
+    <iframe id="map" loading="lazy" title="Map"></iframe>
+    <a class="btn" id="dir" target="_blank" rel="noopener">📍 Get Directions</a>
+  </div>
+</section>
+
+<!-- SAVE THE DATE -->
+<section>
+  <div class="card rv tilt">
+    <p class="cz">Save the Date</p>
+    <h2 class="script gold" style="font-size:3.6rem">Never Miss It</h2>
+    <p>Add the wedding to your phone calendar with a reminder.</p>
+    <a class="btn" id="gcal" target="_blank" rel="noopener">📅 Google Calendar</a>
+    <button class="btn o" id="ics">⏰ Phone Calendar (.ics)</button>
+    <div class="line"></div>
+    <button class="btn" id="pdfBtn">⬇ Download Invitation PDF</button>
+  </div>
+</section>
+
+<footer>
+  <p class="ar gold" style="font-size:1.7rem">رَبَّنَا هَبْ لَنَا مِنْ أَزْوَاجِنَا وَذُرِّيَّاتِنَا قُرَّةَ أَعْيُنٍ</p>
+  <p style="font-style:italic;max-width:560px;margin:.4rem auto">Our Lord, grant us from among our spouses and offspring comfort to our eyes and make us an example for the righteous.</p>
+  <p class="cz" style="margin-bottom:1.6rem">Surah Al-Furqan · 25 : 74</p>
+  <p class="ar gold" style="font-size:1.8rem">بَارَكَ اللَّهُ لَكُمَا وَبَارَكَ عَلَيْكُمَا وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ</p>
+  <p class="cz" style="margin-top:.6rem">With love · <span data-k="family"></span></p>
+</footer>
+
+<!-- MUSIC -->
+<audio id="aud" loop></audio>
+<div id="mp"><button id="pl" title="Play / pause">♪</button><label title="Upload music">⬆<input type="file" id="up" accept="audio/*" hidden></label></div>
+
+<!-- PDF CARD -->
+<div id="pdfCard">
+  <div class="ar" style="font-size:44px;color:#e8c56d">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+  <p class="cz" style="font-size:18px;margin-top:10px">Nikah Invitation</p>
+  <p class="ar" style="font-size:25px;margin:18px 0 4px;color:#f6e3a1">وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً</p>
+  <p class="cz" style="font-size:14px">Surah Ar-Rum · 30 : 21</p>
+  <p style="margin-top:22px">With the blessings of Almighty Allah we invite you to the Nikah of</p>
+  <div class="script" style="color:#e8c56d" data-k="groom"></div>
+  <div class="script" style="font-size:44px;color:#fff4d8">&amp;</div>
+  <div class="script" style="color:#e8c56d" data-k="bride"></div>
+  <p class="cz" style="font-size:20px;margin-top:26px" data-k="dateText"></p>
+  <p>Nikah · <span data-k="nikahTime"></span></p>
+  <p style="color:#e8c56d;font-size:26px;margin-top:14px" data-k="venue"></p>
+  <p data-k="address"></p>
+  <p style="margin-top:26px;font-style:italic">Your presence and duas will make our joy complete.</p>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+/* ===== EDIT YOUR DETAILS HERE ===== */
+const C={
+  groom:"Faris", bride:"Amira",
+  groomParents:"Son of [Father’s name] & [Mother’s name]", brideParents:"Daughter of [Father’s name] & [Mother’s name]",
+  family:"The Families",
+  dateISO:"2026-12-27T10:30:00+05:30",      // wedding start (IST)
+  durationHrs:5,
+  nikahTime:"10:30 AM",
+  venue:"Your wedding venue",
+  address:"Street, town, district, state",
+  mapQuery:"India",   // venue name + town, for the map and directions
+  mapsUrl:"",   // optional: paste your Google Maps share link here for the directions button
+  music:"assets/wedding-music.mp3"       // upload your MP3 to the assets folder
+};
+/* =================================== */
+const $=s=>document.querySelector(s),T=new Date(C.dateISO);
+C.dateText=T.toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'Asia/Kolkata'});
+document.querySelectorAll('[data-k]').forEach(e=>e.textContent=C[e.dataset.k]);
+document.title=C.groom+' & '+C.bride+' · Nikah';
+$('#map').src='https://maps.google.com/maps?q='+encodeURIComponent(C.mapQuery)+'&output=embed';
+$('#dir').href=C.mapsUrl||'https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(C.mapQuery);
+
+/* Gate + music */
+const aud=$('#aud');aud.volume=.4;if(C.music){aud.src=C.music;aud.onerror=()=>{aud.removeAttribute('src');aud.load()}}
+function play(){if(aud.src){aud.play().then(()=>$('#mp').classList.add('on')).catch(()=>{})}}
+$('#seal').onclick=()=>{$('#gate').classList.add('open');document.body.classList.remove('lock');play();burst();setTimeout(()=>$('#gate').classList.add('gone'),1800)};
+$('#pl').onclick=()=>{if(!aud.src)return $('#up').click();if(aud.paused)play();else{aud.pause();$('#mp').classList.remove('on')}};
+$('#up').onchange=e=>{const f=e.target.files[0];if(f){aud.src=URL.createObjectURL(f);play()}};
+
+/* Reveal + tilt */
+const io=new IntersectionObserver(es=>es.forEach(x=>x.isIntersecting&&x.target.classList.add('in')),{threshold:.2});
+document.querySelectorAll('.rv').forEach(e=>io.observe(e));
+document.querySelectorAll('.tilt').forEach(c=>{
+  c.onmousemove=e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`perspective(900px) rotateY(${x*9}deg) rotateX(${-y*9}deg)`};
+  c.onmouseleave=()=>c.style.transform=''});
+
+/* Countdown */
+const pv={};
+function tick(){
+  let t=Math.max(0,T-Date.now()),v={d:Math.floor(t/864e5),h:Math.floor(t/36e5)%24,m:Math.floor(t/6e4)%60,s:Math.floor(t/1e3)%60};
+  for(const k in v){const el=$('#'+k);if(pv[k]!==v[k]){el.textContent=String(v[k]).padStart(2,'0');el.classList.remove('tick');void el.offsetWidth;el.classList.add('tick');pv[k]=v[k]}}
+  if(!t)$('#cdMsg').textContent='Alhamdulillah — the blessed day is here!';
+}
+tick();setInterval(tick,1000);
+
+/* Save the date */
+const f=d=>d.toISOString().replace(/[-:]|\.\d{3}/g,''),E=new Date(+T+C.durationHrs*36e5),ttl=`Nikah of ${C.groom} & ${C.bride}`;
+$('#gcal').href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(ttl)+'&dates='+f(T)+'/'+f(E)+'&location='+encodeURIComponent(C.venue+', '+C.address)+'&details='+encodeURIComponent('Bismillah. You are invited to the Nikah. Directions: https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(C.mapQuery));
+$('#ics').onclick=()=>{
+  const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Nikah//EN','BEGIN:VEVENT','UID:'+Date.now()+'@nikah','DTSTAMP:'+f(new Date()),'DTSTART:'+f(T),'DTEND:'+f(E),'SUMMARY:'+ttl,'LOCATION:'+C.venue+', '+C.address,'DESCRIPTION:You are invited to the Nikah. Bismillah.',
+  'BEGIN:VALARM','TRIGGER:-P1D','ACTION:DISPLAY','DESCRIPTION:Nikah tomorrow','END:VALARM','BEGIN:VALARM','TRIGGER:-PT2H','ACTION:DISPLAY','DESCRIPTION:Nikah in 2 hours','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));a.download='Nikah-Save-the-Date.ics';a.click()};
+
+/* PDF */
+$('#pdfBtn').onclick=async e=>{
+  const b=e.target,o=b.textContent;b.textContent='Preparing…';
+  try{await document.fonts.ready;
+    const cv=await html2canvas($('#pdfCard'),{scale:2,backgroundColor:'#021815'});
+    const p=new jspdf.jsPDF('p','mm','a4');p.addImage(cv.toDataURL('image/jpeg',.95),'JPEG',0,0,210,297);
+    p.save('Nikah-Invitation.pdf')}catch(err){alert('PDF could not be created. Please try again.')}
+  b.textContent=o};
+
+/* Petals + gold dust */
+const cv=$('#fx'),x=cv.getContext('2d');let W,H,P=[];
+function rs(){W=cv.width=innerWidth;H=cv.height=innerHeight}rs();onresize=rs;
+const col=['#e9a3ac','#f4c6ba','#d9788a','#f2d27c'];
+const mk=b=>({x:Math.random()*W,y:b?-20:Math.random()*H,r:Math.random()*7+5,v:Math.random()*.8+.4,a:Math.random()*6,rot:Math.random()*6,c:col[Math.random()*4|0],g:Math.random()<.35});
+for(let i=0;i<36;i++)P.push(mk());
+function burst(){for(let i=0;i<110;i++){const a=Math.random()*6.28,s=Math.random()*8+2;P.push({x:W/2,y:H/2,r:Math.random()*3+1.5,vx:Math.cos(a)*s,vy:Math.sin(a)*s-2,life:100})}}
+(function loop(){x.clearRect(0,0,W,H);P=P.filter(p=>p.life===undefined||p.life>0);
+  P.forEach(p=>{x.save();
+    if(p.life!==undefined){p.life--;p.x+=p.vx;p.y+=p.vy;p.vy+=.08;x.globalAlpha=p.life/100;x.fillStyle='#d9a93f';x.shadowColor='#d9a93f';x.shadowBlur=10;x.beginPath();x.arc(p.x,p.y,p.r,0,6.28);x.fill()}
+    else{p.y+=p.v;p.x+=Math.sin(p.a+=.015)*.9;p.rot+=.012;if(p.y>H+20)Object.assign(p,mk(1));
+      x.translate(p.x,p.y);x.rotate(p.rot);x.fillStyle=p.c;
+      if(p.g){x.globalAlpha=.4+.6*Math.abs(Math.sin(p.a*2));x.shadowColor='#d9a93f';x.shadowBlur=12;x.beginPath();x.arc(0,0,p.r*.3,0,6.28);x.fill()}
+      else{x.globalAlpha=.7;x.beginPath();x.ellipse(0,0,p.r,p.r*.55,0,0,6.28);x.fill()}}
+    x.restore()});
+  requestAnimationFrame(loop)})();
+</script>
 </body>
 </html>
