@@ -85,6 +85,8 @@ if (W.music) {
   aud.onerror = () => { aud.removeAttribute('src'); aud.load(); };   // file missing -> ignore
 }
 function playMusic() { if (aud.src) aud.play().catch(() => {}); }
+aud.onplay  = () => $('#play').classList.add('on');      // button turns green while playing
+aud.onpause = () => $('#play').classList.remove('on');
 $('#play').onclick = () => {
   if (!aud.src) return $('#upload').click();
   aud.paused ? playMusic() : aud.pause();

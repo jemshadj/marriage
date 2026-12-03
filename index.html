@@ -3,42 +3,60 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#fbf9f4">
+<meta name="theme-color" content="#f7f4ec">
 <title>Wedding Invitation</title>
-<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Great+Vibes&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Jost:wght@400;500&family=Pinyon+Script&family=Scheherazade+New:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body class="lock">
+
+<!-- Icon set (used below with <svg class="ic"><use href="#i-name"/></svg>) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-star" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12"/><rect x="6" y="6" width="12" height="12" transform="rotate(45 12 12)"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 00-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 00-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 000-7.8z"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0116 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 01-3.4 0"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12"/></symbol>
+  <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2zM4 19.5A2.5 2.5 0 016.5 17H20"/></symbol>
+  <symbol id="i-mosque" viewBox="0 0 24 24"><path d="M12 2c-2 2-3 3.5-3 5a3 3 0 006 0c0-1.5-1-3-3-5zM5 21V11h14v10M2 21h20M9.5 21v-4a2.5 2.5 0 015 0v4"/></symbol>
+</svg>
+
 <div class="page">
 
-  <!-- 1. COVER (tap to open) -->
+  <!-- COVER: tap to open -->
   <div id="cover">
     <div class="frame">
       <p class="ar gold" style="font-size:1.9rem">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
       <p class="small">Wedding Invitation</p>
       <h1 class="names"><span data-k="groom"></span><i>&amp;</i><span data-k="bride"></span></h1>
       <p class="small" data-k="dateText"></p>
-      <button id="open" class="btn">Tap to open</button>
+      <button id="open" class="btn"><svg class="ic"><use href="#i-heart"/></svg>Tap to open</button>
     </div>
   </div>
 
-  <!-- 2. NAMES -->
-  <section class="top">
+  <!-- 1. NAMES + COUNTDOWN -->
+  <section class="hero">
     <p class="ar gold" style="font-size:1.6rem">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
     <p class="small">We are getting married</p>
     <h2 class="names big"><span data-k="groom"></span><i>&amp;</i><span data-k="bride"></span></h2>
     <p class="small date" data-k="dateText"></p>
+    <div class="div"><svg class="ic"><use href="#i-star"/></svg></div>
+    <div class="count">
+      <div><b id="d">00</b><small>Days</small></div>
+      <div><b id="h">00</b><small>Hours</small></div>
+      <div><b id="m">00</b><small>Mins</small></div>
+      <div><b id="s">00</b><small>Secs</small></div>
+    </div>
+    <p id="done" class="note"></p>
   </section>
 
-  <!-- 3. QURAN VERSE -->
-  <section class="rv">
-    <p class="ar verse" data-k="verseArabic"></p>
-    <p class="note" data-k="verseTranslation"></p>
-    <p class="ref" data-k="verseRef"></p>
-  </section>
-
-  <!-- 4. INVITATION WORDING -->
-  <section class="rv">
+  <!-- 2. INVITATION WORDING -->
+  <section class="card rv">
+    <div class="badge"><svg class="ic"><use href="#i-heart"/></svg></div>
     <p class="ar gold" style="font-size:1.4rem" data-k="salaamArabic"></p>
     <p class="small" data-k="salaamText"></p>
     <p class="note" data-k="invitationIntro"></p>
@@ -50,39 +68,40 @@
     <p class="note" data-k="invitationOutro"></p>
   </section>
 
-  <!-- 5. COUNTDOWN -->
-  <section class="rv">
-    <p class="small">Counting down to the big day</p>
-    <div class="count">
-      <div><b id="d">00</b><small>Days</small></div>
-      <div><b id="h">00</b><small>Hours</small></div>
-      <div><b id="m">00</b><small>Mins</small></div>
-      <div><b id="s">00</b><small>Secs</small></div>
-    </div>
-    <p id="done" class="note"></p>
-  </section>
-
-  <!-- 6. VENUE -->
-  <section class="rv">
+  <!-- 3. DATE & VENUE -->
+  <section class="card t-gold rv">
+    <div class="badge"><svg class="ic"><use href="#i-pin"/></svg></div>
     <p class="small">Date &amp; Venue</p>
-    <h3 class="big-text"><span data-k="eventName"></span> · <span data-k="timeText"></span></h3>
-    <p data-k="dateText"></p>
-    <h3 class="big-text venue" data-k="venueName"></h3>
+    <p class="row"><svg class="ic"><use href="#i-cal"/></svg><span data-k="dateText"></span></p>
+    <p class="row"><svg class="ic"><use href="#i-clock"/></svg><span data-k="eventName"></span>&nbsp;·&nbsp;<span data-k="timeText"></span></p>
+    <div class="div"><svg class="ic"><use href="#i-star"/></svg></div>
+    <h3 class="big-text" data-k="venueName"></h3>
     <p class="note" data-k="venueAddress"></p>
-    <a id="dir" class="btn" target="_blank" rel="noopener">Get directions</a>
+    <a id="dir" class="btn" target="_blank" rel="noopener"><svg class="ic"><use href="#i-pin"/></svg>Get directions</a>
   </section>
 
-  <!-- 7. SAVE THE DATE + PDF -->
-  <section class="rv">
+  <!-- 4. SAVE THE DATE -->
+  <section class="card rv">
+    <div class="badge"><svg class="ic"><use href="#i-bell"/></svg></div>
     <p class="small">Save the date</p>
     <p class="note">Add it to your phone calendar with a reminder.</p>
-    <a id="gcal" class="btn" target="_blank" rel="noopener">Google Calendar</a>
-    <button id="ics" class="btn ghost">Phone calendar (.ics)</button>
-    <button id="pdf" class="btn ghost">Download invitation PDF</button>
+    <a id="gcal" class="btn" target="_blank" rel="noopener"><svg class="ic"><use href="#i-cal"/></svg>Google Calendar</a>
+    <button id="ics" class="btn ghost"><svg class="ic"><use href="#i-bell"/></svg>Phone calendar</button>
+    <button id="pdf" class="btn ghost"><svg class="ic"><use href="#i-down"/></svg>Invitation PDF</button>
   </section>
 
-  <!-- 8. FOOTER -->
+  <!-- 5. QURAN -->
+  <section class="card t-sage rv">
+    <div class="badge"><svg class="ic"><use href="#i-book"/></svg></div>
+    <p class="small">Words of Allah</p>
+    <p class="ar verse" data-k="verseArabic"></p>
+    <p class="note" data-k="verseTranslation"></p>
+    <p class="ref" data-k="verseRef"></p>
+  </section>
+
+  <!-- FOOTER -->
   <footer class="rv">
+    <svg class="ic big-ic"><use href="#i-mosque"/></svg>
     <p class="ar" data-k="duaArabic"></p>
     <p class="note" data-k="duaTranslation"></p>
     <p class="ref" data-k="duaRef"></p>
@@ -92,8 +111,8 @@
   <!-- MUSIC: play/pause + upload your own song -->
   <audio id="aud" loop></audio>
   <div id="music">
-    <button id="play" aria-label="Play or pause music">♪</button>
-    <label aria-label="Upload music">⬆<input id="upload" type="file" accept="audio/*" hidden></label>
+    <button id="play" aria-label="Play or pause music"><svg class="ic"><use href="#i-music"/></svg></button>
+    <label aria-label="Upload music"><svg class="ic"><use href="#i-up"/></svg><input id="upload" type="file" accept="audio/*" hidden></label>
   </div>
 </div>
 

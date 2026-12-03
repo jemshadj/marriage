@@ -1,68 +1,88 @@
 /* ===== COLOURS - change these to restyle the whole page ===== */
 :root{
-  --bg:#fbf9f4;      /* off-white page */
+  --bg:#f7f4ec;      /* page background (soft off-white) */
+  --card:#fffdf8;    /* card background */
   --ink:#3b3a35;     /* main text */
   --muted:#7b776b;   /* soft text */
-  --gold:#a98a4a;    /* accent */
-  --sage:#4d6b5d;    /* second accent */
-  --line:#e8e1d0;    /* thin borders */
+  --gold:#a98a4a;    /* accent 1 */
+  --sage:#4d6b5d;    /* accent 2 */
+  --line:#ebe4d3;    /* thin borders */
 }
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:#ece8de;color:var(--ink);font-family:'Cormorant Garamond',serif;font-size:18px;line-height:1.55}
 body.lock{overflow:hidden}
-/* Phone-width column: on a computer it stays centred like a phone */
-.page{max-width:430px;margin:0 auto;min-height:100vh;background:var(--bg) url(assets/bg.jpg) repeat;overflow:hidden}
-section,footer{padding:2.3rem 1.4rem;text-align:center;border-top:1px solid var(--line)}
-section.top{border:0;padding:2.8rem 1.4rem 11rem;background:url(assets/header.webp) center bottom/100% auto no-repeat}
+.page{max-width:430px;margin:0 auto;min-height:100vh;background:var(--bg);overflow:hidden}   /* phone-width column */
 
-/* Text styles */
+/* ===== Fonts ===== */
 .ar{font-family:'Amiri',serif;direction:rtl;line-height:2;color:var(--sage)}
-.gold{color:var(--gold)}
-.small{font-size:.78rem;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);margin:.6rem 0}
+.verse{font-family:'Scheherazade New','Amiri',serif;font-size:1.6rem;line-height:2.2}
+.names{font-family:'Pinyon Script',cursive;font-weight:400;color:var(--sage);font-size:3.2rem;line-height:1.15;margin:.5rem 0}
+.names i{display:block;font-size:1.7rem;color:var(--gold);margin:0}
+.names.big{font-size:3.9rem}.names.mid{font-size:2.6rem}
+.small,.ref,.btn,.count small,.two b{font-family:'Jost',sans-serif}
+.small{font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin:.6rem 0}
 .note{color:var(--muted);margin:.8rem 0;font-style:italic}
-.ref{display:inline-block;font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:.3rem .8rem;margin-top:.6rem}
-.verse{font-size:1.45rem}
-.script{font-family:'Great Vibes',cursive;font-size:2rem;color:var(--gold);margin-top:1.2rem}
-.names{font-family:'Great Vibes',cursive;font-weight:400;color:var(--sage);font-size:3rem;line-height:1.1;margin:.6rem 0}
-.names i{display:block;font-size:1.6rem;color:var(--gold);margin:.1rem 0}
-.names.big{font-size:3.6rem}.names.mid{font-size:2.4rem}
-.big-text{font-weight:600;font-size:1.3rem;color:var(--sage)}
-.venue{margin-top:1.2rem}
-.date{color:var(--sage)}
+.ref{display:inline-block;font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:.35rem .8rem;margin-top:.6rem}
+.script{font-family:'Pinyon Script',cursive;font-size:2.2rem;color:var(--gold);margin-top:1rem}
+.big-text{font-weight:600;font-size:1.35rem;color:var(--sage)}
+.gold{color:var(--gold)}.date{color:var(--sage)}
 
-/* Family boxes */
-.two{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;margin:1.2rem 0;font-size:.95rem}
-.two div{border:1px solid var(--line);border-radius:10px;padding:.8rem .5rem;background:#fff}
-.two b{display:block;font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:.3rem}
+/* ===== Icons ===== */
+.ic{width:1.1em;height:1.1em;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.2em}
+.btn .ic{margin-right:.5rem}
+.big-ic{width:34px;height:34px;color:var(--gold);margin-bottom:.4rem}
+.badge{width:48px;height:48px;margin:0 auto .7rem;border-radius:50%;border:1px solid var(--gold);background:#fff;color:var(--sage);display:flex;align-items:center;justify-content:center}
+.badge .ic{width:22px;height:22px}
+.row{display:flex;align-items:center;justify-content:center;gap:.5rem;margin:.45rem 0}
+.row .ic{color:var(--gold)}
+.div{display:flex;align-items:center;gap:.7rem;max-width:200px;margin:1rem auto;color:var(--gold)}
+.div::before,.div::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
+.div::after{background:linear-gradient(270deg,transparent,var(--gold))}
 
-/* Countdown */
-.count{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem;margin-top:1rem}
-.count div{border:1px solid var(--line);background:#fff;border-radius:10px;padding:.7rem 0}
+/* ===== Top section: names + countdown, with flowers above and a pale mosque below ===== */
+.hero{text-align:center;padding:3.6rem 1.2rem 7.5rem;
+  background:url(assets/mosque.webp) center bottom/min(100%,430px) auto no-repeat,
+             url(assets/florals.webp) center top/min(100%,430px) auto no-repeat}
+.count{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem}
+.count div{border:1px solid var(--line);background:rgba(255,255,255,.8);border-radius:12px;padding:.6rem 0}
 .count b{display:block;font-size:1.7rem;font-weight:600;color:var(--sage)}
-.count small{font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+.count small{font-size:.58rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
 
-/* Buttons */
-.btn{display:inline-block;margin:.4rem .2rem;padding:.65rem 1.3rem;border-radius:999px;border:1px solid var(--sage);background:var(--sage);color:#fff;font:600 .78rem 'Cormorant Garamond',serif;letter-spacing:.15em;text-transform:uppercase;text-decoration:none;cursor:pointer}
+/* ===== Cards: each section is its own soft card ===== */
+.card{margin:.9rem .8rem;padding:1.8rem 1.2rem;border:1px solid var(--line);border-radius:20px;background:var(--card);text-align:center;box-shadow:0 8px 24px rgba(110,90,50,.06)}
+.card.t-gold{background:#fbf6ea}      /* venue card: faint gold tint */
+.card.t-sage{background:#f2f6f1}      /* Quran card: faint sage tint */
+footer{padding:2rem 1.4rem 5rem;text-align:center}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;margin:1.2rem 0;font-size:.95rem}
+.two div{border:1px solid var(--line);border-radius:12px;padding:.8rem .5rem;background:#fff}
+.two b{display:block;font-size:.62rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:.3rem}
+
+/* ===== Buttons ===== */
+.btn{display:inline-block;margin:.35rem .15rem;padding:.65rem 1.2rem;border-radius:999px;border:1px solid var(--sage);background:var(--sage);color:#fff;font-size:.72rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;cursor:pointer}
 .btn.ghost{background:transparent;color:var(--sage)}
 .btn:active{transform:scale(.97)}
 
-/* Cover */
-#cover{position:fixed;inset:0;z-index:50;display:flex;justify-content:center;background:var(--bg) url(assets/header.webp) center bottom/min(100%,430px) auto no-repeat;transition:opacity .8s,visibility .8s}
+/* ===== Cover ===== */
+#cover{position:fixed;inset:0;z-index:50;display:flex;justify-content:center;transition:opacity .8s,visibility .8s;
+  background:url(assets/mosque.webp) center bottom/min(100%,430px) auto no-repeat,
+             url(assets/florals.webp) center top/min(100%,430px) auto no-repeat,var(--bg)}
 #cover.open{opacity:0;visibility:hidden}
-#cover .frame{width:100%;max-width:430px;margin:14px;background:rgba(251,249,244,.55);border:1px solid var(--gold);outline:1px solid var(--line);outline-offset:-8px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:1.5rem}
+#cover .frame{width:100%;max-width:430px;margin:14px;background:rgba(247,244,236,.5);border:1px solid var(--gold);outline:1px solid var(--line);outline-offset:-8px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:1.5rem}
 #cover .btn{margin-top:1.6rem;animation:fade 2.4s ease-in-out infinite}
-@keyframes fade{50%{opacity:.45}}
+@keyframes fade{50%{opacity:.5}}
 
-/* Music buttons */
+/* ===== Music buttons ===== */
 #music{position:fixed;bottom:12px;right:max(12px,calc(50% - 203px));z-index:40;display:flex;gap:.4rem}
-#music button,#music label{width:40px;height:40px;border-radius:50%;border:1px solid var(--gold);background:var(--bg);color:var(--gold);font-size:1.1rem;display:flex;align-items:center;justify-content:center;cursor:pointer}
+#music button,#music label{width:40px;height:40px;border-radius:50%;border:1px solid var(--gold);background:var(--card);color:var(--gold);display:flex;align-items:center;justify-content:center;cursor:pointer}
+#music .ic{width:18px;height:18px;margin:0}
+#music button.on{background:var(--sage);border-color:var(--sage);color:#fff}
 
-/* Soft fade-in on scroll (cheap: only opacity + transform) */
+/* ===== Soft fade-in on scroll (cheap: opacity + transform only) ===== */
 .rv{opacity:0;transform:translateY(14px);transition:opacity .7s,transform .7s}
 .rv.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}#cover .btn{animation:none}}
 
-/* Hidden card that becomes the PDF */
+/* ===== Hidden card that becomes the PDF ===== */
 #pdfCard{position:fixed;left:-9999px;top:0;width:794px;height:1123px;padding:70px;background:var(--bg);border:2px solid var(--gold);outline:1px solid var(--line);outline-offset:-14px;text-align:center;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px;font-size:26px;color:var(--ink)}
-#pdfCard .names{font-size:84px}#pdfCard .names i{font-size:44px}
+#pdfCard .names{font-size:92px}#pdfCard .names i{font-size:48px}
 #pdfCard .ar{font-size:42px}
