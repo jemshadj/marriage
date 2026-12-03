@@ -6,23 +6,23 @@
 window.WEDDING = {
 
   /* ---------- Couple ---------- */
-  groom: "Faris",
-  bride: "Amira",
-  groomParents: "Son of [Father’s name] & [Mother’s name]",      // EXAMPLE
-  brideParents: "Daughter of [Father’s name] & [Mother’s name]", // EXAMPLE
+  groom: "Mishal",
+  bride: "Reshma",
+  groomParents: "Son of Minhaj & Sameera",      // EXAMPLE
+  brideParents: "Daughter of Jalaludeen & Sajina Begam", // EXAMPLE
 
   /* ---------- Date & time (used by countdown, calendar and PDF) ---------- */
   eventName: "Nikah",
-  date: "2026-12-27",     // YYYY-MM-DD
+  date: "2026-05-08",     // YYYY-MM-DD
   time: "10:30",          // 24-hour clock, HH:MM  (15:30 = 3:30 PM)
   timezone: "+05:30",     // India. Leave as it is.
   durationHours: 4,       // how long the calendar reminder lasts
 
   /* ---------- Venue ---------- */
-  venueName: "Your wedding venue",                 // EXAMPLE
-  venueAddress: "Street, town, district, state",   // EXAMPLE
+  venueName: "MALAZ Convention Center",                 // EXAMPLE
+  venueAddress: "MJ45+P3V, Thenkurshi road, pannicode, kunissery, Erimayur-II, Keralam 678681",   // EXAMPLE
   // Open Google Maps, find your venue, press Share > Copy link, paste it here:
-  mapsUrl: "",
+  mapsUrl: "https://share.google/Xo6ZVHe5565KF0Ryc",
   // Used only if mapsUrl is empty. Write the venue name and town:
   mapsQuery: "Your wedding venue, town",           // EXAMPLE
 
