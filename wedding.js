@@ -1,57 +1,50 @@
-/*
- * EDIT ALL INVITATION CONTENT HERE.
- * Arabic fields are plain Unicode strings; paste your preferred Arabic wording
- * between the quotation marks. Keep the date as YYYY-MM-DD and time as HH:MM.
- */
+/* =====================================================================
+   WEDDING DETAILS  -  EDIT ONLY THIS FILE
+   - Anything marked EXAMPLE is sample text: replace it with your own.
+   - Keep the "quote marks" and the commas exactly as they are.
+   ===================================================================== */
 window.WEDDING = {
-  // Couple and cover
-  partnerOne: "Faris",
-  partnerTwo: "Amira",
-  coverLabel: "WEDDING INVITATION",
-  coverConnector: "&",
-  coverBottomNote: "WITH LOVE & GRATITUDE",
-  openCaption: "TAP TO OPEN INVITATION",
 
-  // Arabic text on the cover and inside the invitation
-  coverArabic: "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ",
-  coverTransliteration: "Bismillāhir-Raḥmānir-Raḥīm",
-  introArabic: "وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا",
-  introTranslation: "And among His signs is that He created for you spouses from among yourselves.",
-  duaArabic: "رَبَّنَا هَبْ لَنَا مِنْ أَزْوَاجِنَا وَذُرِّيَّاتِنَا قُرَّةَ أَعْيُنٍ",
+  /* ---------- Couple ---------- */
+  groom: "Faris",
+  bride: "Amira",
+  groomParents: "Son of [Father’s name] & [Mother’s name]",      // EXAMPLE
+  brideParents: "Daughter of [Father’s name] & [Mother’s name]", // EXAMPLE
 
-  // Date and time
-  date: "2026-12-27",
-  time: "10:30",
-  dateLabel: "27 DECEMBER 2026",
-  countdownPassedMessage: "Alhamdulillah, our special day is here",
+  /* ---------- Date & time (used by countdown, calendar and PDF) ---------- */
+  eventName: "Nikah",
+  date: "2026-12-27",     // YYYY-MM-DD
+  time: "10:30",          // 24-hour clock, HH:MM  (15:30 = 3:30 PM)
+  timezone: "+05:30",     // India. Leave as it is.
+  durationHours: 4,       // how long the calendar reminder lasts
 
-  // Invitation wording
-  heroKicker: "WITH JOY IN OUR HEARTS",
-  invitationMessage: "With gratitude to Allah and love in our hearts, we would be honoured to have you with us as we begin this beautiful journey together.",
-
-  // Venue
-  venueName: "Your wedding venue",
-  venueAddress: "Street, town, district, state",
+  /* ---------- Venue ---------- */
+  venueName: "Your wedding venue",                 // EXAMPLE
+  venueAddress: "Street, town, district, state",   // EXAMPLE
+  // Open Google Maps, find your venue, press Share > Copy link, paste it here:
   mapsUrl: "",
+  // Used only if mapsUrl is empty. Write the venue name and town:
+  mapsQuery: "Your wedding venue, town",           // EXAMPLE
 
-  // Upload an MP3 to assets/wedding-music.mp3, then change this path as needed.
-  musicUrl: "assets/wedding-music.mp3",
-  musicVolume: 0.22,
+  /* ---------- Wording ---------- */
+  salaamArabic: "السلام عليكم ورحمة الله وبركاته",
+  salaamText: "Assalamu Alaikum Warahmatullahi Wabarakatuhu",
+  invitationIntro: "With the grace of Almighty Allah and the blessings of our elders, we joyfully invite you and your family to the Nikah ceremony of our beloved",
+  invitationOutro: "Your presence and duas will make our joy complete. May Allah bless them with love, mercy and barakah. Ameen.",
+  closing: "With love, the families",
 
-  // Families
-  groomName: "Groom's full name",
-  groomParents: "Son of [Father's name] & [Mother's name]",
-  groomAddress: "Groom's family address",
-  brideName: "Bride's full name",
-  brideParents: "Daughter of [Father's name] & [Mother's name]",
-  brideAddress: "Bride's family address",
+  /* ---------- Quran verse (main) ---------- */
+  verseArabic: "وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً ۚ إِنَّ فِي ذَٰلِكَ لَآيَاتٍ لِّقَوْمٍ يَتَفَكَّرُونَ",
+  verseTranslation: "And among His signs is that He created for you spouses from among yourselves, that you may find tranquillity in them, and He placed between you love and mercy. Indeed, in that are signs for people who reflect.",
+  verseRef: "Surah Ar-Rum · 30:21",
 
-  // Prayer and closing
-  dua: "Our Lord, grant us from among our spouses and offspring comfort to our eyes and make us an example for the righteous.",
-  duaSource: "QUR'AN · SURAH AL-FURQAN 25:74",
-  footerBlessing: "May Allah bless this union with love, mercy and barakah. Ameen.",
+  /* ---------- Dua (bottom of page) ---------- */
+  duaArabic: "رَبَّنَا هَبْ لَنَا مِنْ أَزْوَاجِنَا وَذُرِّيَّاتِنَا قُرَّةَ أَعْيُنٍ",
+  duaTranslation: "Our Lord, grant us from among our spouses and offspring comfort to our eyes.",
+  duaRef: "Surah Al-Furqan · 25:74",
 
-  // RSVP
-  rsvpMessage: "Your prayers and presence would mean the world to us. Please let us know if you can join.",
-  rsvpUrl: "mailto:hello@example.com?subject=Wedding%20RSVP"
+  /* ---------- Music ---------- */
+  // Put your MP3 in the "assets" folder and keep this name (or change it).
+  // If the file is missing, guests can still upload a song with the ⬆ button.
+  music: "assets/wedding-music.mp3"
 };

@@ -1,154 +1,133 @@
-(() => {
-  const data = window.WEDDING || {};
-  const setText = (id, value) => {
-    const element = document.getElementById(id);
-    if (element && value !== undefined && value !== null) element.textContent = value;
-  };
-  const couple = [data.partnerOne || "Your Name", data.partnerTwo || "Your Partner"];
+/* =====================================================================
+   PAGE LOGIC - you normally do NOT need to edit this file.
+   All text comes from wedding.js.
+   ===================================================================== */
+const W = window.WEDDING;
+const $ = s => document.querySelector(s);
 
-  // Cover and invitation text
-  setText("cover-arabic", data.coverArabic);
-  setText("cover-transliteration", data.coverTransliteration);
-  setText("cover-label", data.coverLabel);
-  setText("cover-partner-one", couple[0]);
-  setText("cover-partner-two", couple[1]);
-  setText("cover-ampersand", data.coverConnector || "&");
-  setText("cover-date", data.dateLabel);
-  setText("cover-bottom-note", data.coverBottomNote);
-  setText("open-caption", data.openCaption);
-  setText("brand-label", couple.join(" & "));
-  setText("hero-kicker", data.heroKicker);
-  setText("hero-arabic", data.coverArabic);
-  setText("hero-partner-one", couple[0]);
-  setText("hero-partner-two", couple[1]);
-  setText("hero-date", data.dateLabel);
-  setText("intro-arabic", data.introArabic);
-  setText("intro-translation", data.introTranslation);
-  setText("invitation-message", data.invitationMessage);
-  setText("event-date", data.dateLabel);
-  setText("event-time", data.time ? formatTime(data.time) : "Time to be announced");
-  setText("venue-name", data.venueName || "Your wedding venue");
-  setText("venue-address", data.venueAddress || "Your venue address");
-  setText("groom-name", data.groomName || "Groom's name");
-  setText("groom-parents", data.groomParents || "");
-  setText("groom-address", data.groomAddress || "");
-  setText("bride-name", data.brideName || "Bride's name");
-  setText("bride-parents", data.brideParents || "");
-  setText("bride-address", data.brideAddress || "");
-  setText("dua-arabic", data.duaArabic);
-  setText("dua-text", data.dua);
-  setText("dua-source", data.duaSource);
-  setText("rsvp-message", data.rsvpMessage);
-  setText("footer-names", couple.join(" & "));
-  setText("footer-blessing", data.footerBlessing);
-  setText("footer-year", "© " + new Date().getFullYear());
+/* ---- 1. Work out date / time text from wedding.js ---- */
+const start = new Date(`${W.date}T${W.time}:00${W.timezone}`);        // exact moment
+const end   = new Date(+start + W.durationHours * 3600e3);
+const [hh, mm] = W.time.split(':').map(Number);
+W.timeText = `${hh % 12 || 12}:${String(mm).padStart(2, '0')} ${hh < 12 ? 'AM' : 'PM'}`;
+W.dateText = new Date(`${W.date}T12:00:00`).toLocaleDateString('en-IN',
+  { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
 
-  const mapLink = document.getElementById("map-link");
-  if (mapLink) { const destination = data.venueAddress || data.venueName || "wedding venue"; mapLink.href = data.mapsUrl || "https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(destination); }
-  const rsvpLink = document.getElementById("rsvp-link");
-  if (rsvpLink && data.rsvpUrl) rsvpLink.href = data.rsvpUrl;
+/* ---- 2. Put the text into the page (every data-k="name" element) ---- */
+document.querySelectorAll('[data-k]').forEach(el => el.textContent = W[el.dataset.k] || '');
+document.title = `${W.groom} & ${W.bride} · Wedding Invitation`;
 
-  function formatTime(value) {
-    const parts = value.split(":");
-    if (parts.length !== 2) return value;
-    const date = new Date();
-    date.setHours(Number(parts[0]), Number(parts[1]));
-    return date.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+/* ---- 3. Cover: tap to open (this also starts the music) ---- */
+$('#open').onclick = () => {
+  $('#cover').classList.add('open');
+  document.body.classList.remove('lock');
+  playMusic();
+};
+
+/* ---- 4. Fade-in when scrolling ---- */
+const seen = new IntersectionObserver(list => list.forEach(e => {
+  if (e.isIntersecting) { e.target.classList.add('in'); seen.unobserve(e.target); }
+}), { threshold: 0.15 });
+document.querySelectorAll('.rv').forEach(el => seen.observe(el));
+
+/* ---- 5. Countdown ---- */
+const shown = {};
+function setNum(id, n) {
+  const text = String(n).padStart(2, '0');
+  if (shown[id] !== text) { $('#' + id).textContent = text; shown[id] = text; }
+}
+function tick() {
+  const t = Math.max(0, start - Date.now());
+  setNum('d', Math.floor(t / 864e5));
+  setNum('h', Math.floor(t / 36e5) % 24);
+  setNum('m', Math.floor(t / 6e4) % 60);
+  setNum('s', Math.floor(t / 1e3) % 60);
+  if (t === 0) $('#done').textContent = 'Alhamdulillah, our special day is here.';
+}
+tick(); setInterval(tick, 1000);
+
+/* ---- 6. Directions (Google Maps) ---- */
+$('#dir').href = W.mapsUrl ||
+  'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(W.mapsQuery);
+
+/* ---- 7. Save the date ---- */
+const stamp = d => d.toISOString().replace(/[-:]|\.\d{3}/g, '');       // 20261227T050000Z
+const title = `${W.eventName} of ${W.groom} & ${W.bride}`;
+const place = `${W.venueName}, ${W.venueAddress}`;
+
+// Google Calendar (opens the Google Calendar app/site with everything filled in)
+$('#gcal').href = 'https://calendar.google.com/calendar/render?action=TEMPLATE'
+  + '&text=' + encodeURIComponent(title)
+  + '&dates=' + stamp(start) + '/' + stamp(end)
+  + '&location=' + encodeURIComponent(place)
+  + '&details=' + encodeURIComponent('Bismillah. You are warmly invited.');
+
+// .ics file (works with iPhone / Android calendars) with reminders
+$('#ics').onclick = () => {
+  const alarm = (trigger, text) => ['BEGIN:VALARM', 'TRIGGER:' + trigger, 'ACTION:DISPLAY', 'DESCRIPTION:' + text, 'END:VALARM'];
+  const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Invitation//EN', 'BEGIN:VEVENT',
+    'UID:' + start.getTime() + '@invitation', 'DTSTAMP:' + stamp(new Date()),
+    'DTSTART:' + stamp(start), 'DTEND:' + stamp(end),
+    'SUMMARY:' + title, 'LOCATION:' + place,
+    ...alarm('-P1D', 'Tomorrow: ' + title), ...alarm('-PT2H', 'In 2 hours: ' + title),
+    'END:VEVENT', 'END:VCALENDAR'];
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([lines.join('\r\n')], { type: 'text/calendar' }));
+  a.download = 'Save-the-date.ics';
+  a.click();
+};
+
+/* ---- 8. Music ---- */
+const aud = $('#aud');
+aud.volume = 0.4;
+if (W.music) {
+  aud.src = W.music;
+  aud.onerror = () => { aud.removeAttribute('src'); aud.load(); };   // file missing -> ignore
+}
+function playMusic() { if (aud.src) aud.play().catch(() => {}); }
+$('#play').onclick = () => {
+  if (!aud.src) return $('#upload').click();
+  aud.paused ? playMusic() : aud.pause();
+};
+$('#upload').onchange = e => {
+  const file = e.target.files[0];
+  if (file) { aud.src = URL.createObjectURL(file); playMusic(); }
+};
+
+/* ---- 9. PDF download (libraries load only when the button is pressed) ---- */
+const loadScript = src => new Promise((ok, fail) => {
+  const s = document.createElement('script');
+  s.src = src; s.onload = ok; s.onerror = fail; document.head.appendChild(s);
+});
+$('#pdf').onclick = async e => {
+  const btn = e.currentTarget, label = btn.textContent;
+  btn.textContent = 'Preparing…';
+  try {
+    if (!window.html2canvas) await loadScript('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js');
+    if (!window.jspdf) await loadScript('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js');
+    const card = document.createElement('div');
+    card.id = 'pdfCard';
+    card.innerHTML = `
+      <p class="ar gold">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+      <p class="small">Wedding Invitation</p>
+      <p class="ar">${W.verseArabic.split(' ').slice(0, 8).join(' ')} …</p>
+      <p class="ref">${W.verseRef}</p>
+      <p class="note">${W.invitationIntro}</p>
+      <h1 class="names"><span>${W.groom}</span><i>&amp;</i><span>${W.bride}</span></h1>
+      <p class="small">${W.dateText}</p>
+      <p>${W.eventName} · ${W.timeText}</p>
+      <p class="big-text venue">${W.venueName}</p>
+      <p class="note">${W.venueAddress}</p>
+      <p class="script">${W.closing}</p>`;
+    document.body.appendChild(card);
+    await document.fonts.ready;
+    const canvas = await html2canvas(card, { scale: 2, backgroundColor: '#fbf9f4' });
+    card.remove();
+    const pdf = new jspdf.jsPDF('p', 'mm', 'a4');
+    pdf.addImage(canvas.toDataURL('image/jpeg', 0.95), 'JPEG', 0, 0, 210, 297);
+    pdf.save('Wedding-Invitation.pdf');
+  } catch (err) {
+    alert('Sorry, the PDF could not be created. Please try again.');
   }
-
-  // Reveal the full invitation only after the cover is opened.
-  const cover = document.getElementById("invitation-cover");
-  const openButton = document.getElementById("open-invitation");
-  const site = document.getElementById("invitation-site");
-  let opened = false;
-  function openInvitation() {
-    if (opened) return;
-    opened = true;
-    cover.classList.add("is-opening");
-    document.body.classList.remove("cover-active");
-    site.classList.add("is-visible");
-    site.setAttribute("aria-hidden", "false");
-    if (data.musicUrl) document.getElementById("music-control").hidden = false;
-    window.setTimeout(() => {
-      cover.hidden = true;
-      document.getElementById("home").scrollIntoView({ behavior: "smooth" });
-    }, 1050);
-  }
-  cover?.addEventListener("click", openInvitation);
-
-  // Countdown uses the visitor's local time. Set date in YYYY-MM-DD and time in HH:MM.
-  function updateCountdown() {
-    if (!data.date) return;
-    const [year, month, day] = data.date.split("-").map(Number);
-    const [hour, minute] = (data.time || "00:00").split(":").map(Number);
-    const target = new Date(year, month - 1, day, hour, minute, 0).getTime();
-    const remaining = target - Date.now();
-    if (remaining <= 0) {
-      setText("countdown-title", data.countdownPassedMessage || "The day has arrived — or what a beautiful memory it made");
-      ["days", "hours", "minutes", "seconds"].forEach(id => setText(id, "00"));
-      return;
-    }
-    setText("days", String(Math.floor(remaining / 86400000)).padStart(2, "0"));
-    setText("hours", String(Math.floor((remaining % 86400000) / 3600000)).padStart(2, "0"));
-    setText("minutes", String(Math.floor((remaining % 3600000) / 60000)).padStart(2, "0"));
-    setText("seconds", String(Math.floor((remaining % 60000) / 1000)).padStart(2, "0"));
-  }
-  updateCountdown();
-  window.setInterval(updateCountdown, 1000);
-
-  // Scroll-in transitions, activated after opening the cover.
-  const revealItems = document.querySelectorAll(".reveal");
-  if ("IntersectionObserver" in window) {
-    const observer = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("is-revealed");
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.12 });
-    revealItems.forEach(item => observer.observe(item));
-  } else {
-    revealItems.forEach(item => item.classList.add("is-revealed"));
-  }
-
-  const audio = document.getElementById("background-music");
-  const musicControl = document.getElementById("music-control");
-  const musicToggle = document.getElementById("music-toggle");
-  const musicIcon = document.getElementById("music-icon");
-  const musicLabel = document.getElementById("music-label");
-  const volume = document.getElementById("music-volume");
-  if (audio && data.musicUrl) {
-    audio.src = data.musicUrl; audio.volume = Number(data.musicVolume ?? 0.22); volume.value = String(audio.volume);
-    musicToggle.addEventListener("click", async () => {
-      if (audio.paused) { try { await audio.play(); musicIcon.textContent = "Ⅱ"; musicLabel.textContent = "PAUSE MUSIC"; musicToggle.setAttribute("aria-pressed", "true"); } catch (error) { musicLabel.textContent = "CHECK MUSIC FILE"; } }
-      else { audio.pause(); musicIcon.textContent = "♫"; musicLabel.textContent = "PLAY MUSIC"; musicToggle.setAttribute("aria-pressed", "false"); }
-    });
-    volume.addEventListener("input", () => { audio.volume = Number(volume.value); });
-    audio.addEventListener("error", () => { musicLabel.textContent = "CHECK MUSIC FILE"; });
-  } else { musicControl.hidden = true; }
-
-  document.getElementById("calendar-button")?.addEventListener("click", () => {
-    if (!data.date) return;
-    const p = data.date.split("-").map(Number); const t = (data.time || "00:00").split(":").map(Number);
-    const start = new Date(p[0], p[1]-1, p[2], t[0], t[1]); const end = new Date(start.getTime()+7200000);
-    const stamp = d => d.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}Z$/, "Z");
-    const ics = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Wedding Invitation//EN","BEGIN:VEVENT","UID:wedding-invitation@example.com","DTSTAMP:"+stamp(new Date()),"DTSTART:"+stamp(start),"DTEND:"+stamp(end),"SUMMARY:"+couple.join(" & ")+" - Wedding","LOCATION:"+(data.venueName||"")+" "+(data.venueAddress||""),"END:VEVENT","END:VCALENDAR"].join("\r\n");
-    const url = URL.createObjectURL(new Blob([ics], {type:"text/calendar"})); const a = document.createElement("a"); a.href=url; a.download="wedding-invitation.ics"; a.click(); URL.revokeObjectURL(url);
-  });
-  const menuButton = document.getElementById("menu-toggle");
-  const nav = document.getElementById("main-nav");
-  if (menuButton && nav) {
-    menuButton.addEventListener("click", () => {
-      const open = nav.classList.toggle("is-open");
-      menuButton.setAttribute("aria-expanded", String(open));
-      menuButton.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
-      menuButton.textContent = open ? "×" : "☰";
-    });
-    nav.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
-      nav.classList.remove("is-open");
-      menuButton.setAttribute("aria-expanded", "false");
-      menuButton.textContent = "☰";
-    }));
-  }
-})();
+  btn.textContent = label;
+};
