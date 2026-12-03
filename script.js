@@ -44,7 +44,7 @@
   setText("footer-year", "© " + new Date().getFullYear());
 
   const mapLink = document.getElementById("map-link");
-  if (mapLink) mapLink.href = data.mapsUrl || "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(data.venueAddress || data.venueName || "wedding venue");
+  if (mapLink) { const destination = data.venueAddress || data.venueName || "wedding venue"; mapLink.href = data.mapsUrl || "https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(destination); }
   const rsvpLink = document.getElementById("rsvp-link");
   if (rsvpLink && data.rsvpUrl) rsvpLink.href = data.rsvpUrl;
 
@@ -68,12 +68,13 @@
     document.body.classList.remove("cover-active");
     site.classList.add("is-visible");
     site.setAttribute("aria-hidden", "false");
+    if (data.musicUrl) document.getElementById("music-control").hidden = false;
     window.setTimeout(() => {
       cover.hidden = true;
       document.getElementById("home").scrollIntoView({ behavior: "smooth" });
     }, 1050);
   }
-  openButton?.addEventListener("click", openInvitation);
+  cover?.addEventListener("click", openInvitation);
 
   // Countdown uses the visitor's local time. Set date in YYYY-MM-DD and time in HH:MM.
   function updateCountdown() {
@@ -111,6 +112,30 @@
     revealItems.forEach(item => item.classList.add("is-revealed"));
   }
 
+  const audio = document.getElementById("background-music");
+  const musicControl = document.getElementById("music-control");
+  const musicToggle = document.getElementById("music-toggle");
+  const musicIcon = document.getElementById("music-icon");
+  const musicLabel = document.getElementById("music-label");
+  const volume = document.getElementById("music-volume");
+  if (audio && data.musicUrl) {
+    audio.src = data.musicUrl; audio.volume = Number(data.musicVolume ?? 0.22); volume.value = String(audio.volume);
+    musicToggle.addEventListener("click", async () => {
+      if (audio.paused) { try { await audio.play(); musicIcon.textContent = "Ⅱ"; musicLabel.textContent = "PAUSE MUSIC"; musicToggle.setAttribute("aria-pressed", "true"); } catch (error) { musicLabel.textContent = "CHECK MUSIC FILE"; } }
+      else { audio.pause(); musicIcon.textContent = "♫"; musicLabel.textContent = "PLAY MUSIC"; musicToggle.setAttribute("aria-pressed", "false"); }
+    });
+    volume.addEventListener("input", () => { audio.volume = Number(volume.value); });
+    audio.addEventListener("error", () => { musicLabel.textContent = "CHECK MUSIC FILE"; });
+  } else { musicControl.hidden = true; }
+
+  document.getElementById("calendar-button")?.addEventListener("click", () => {
+    if (!data.date) return;
+    const p = data.date.split("-").map(Number); const t = (data.time || "00:00").split(":").map(Number);
+    const start = new Date(p[0], p[1]-1, p[2], t[0], t[1]); const end = new Date(start.getTime()+7200000);
+    const stamp = d => d.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}Z$/, "Z");
+    const ics = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Wedding Invitation//EN","BEGIN:VEVENT","UID:wedding-invitation@example.com","DTSTAMP:"+stamp(new Date()),"DTSTART:"+stamp(start),"DTEND:"+stamp(end),"SUMMARY:"+couple.join(" & ")+" - Wedding","LOCATION:"+(data.venueName||"")+" "+(data.venueAddress||""),"END:VEVENT","END:VCALENDAR"].join("\r\n");
+    const url = URL.createObjectURL(new Blob([ics], {type:"text/calendar"})); const a = document.createElement("a"); a.href=url; a.download="wedding-invitation.ics"; a.click(); URL.revokeObjectURL(url);
+  });
   const menuButton = document.getElementById("menu-toggle");
   const nav = document.getElementById("main-nav");
   if (menuButton && nav) {
