@@ -112,21 +112,34 @@ $('#pdf').onclick = async e => {
     card.innerHTML = `
       <p class="ar gold">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
       <p class="small">Wedding Invitation</p>
-      <p class="ar">${W.verseArabic.split(' ').slice(0, 8).join(' ')} …</p>
+      <p class="ar" style="font-size:30px">${W.verseArabic.split(' ').slice(0, 8).join(' ')} …</p>
       <p class="ref">${W.verseRef}</p>
       <p class="note">${W.invitationIntro}</p>
       <h1 class="names"><span>${W.groom}</span><i>&amp;</i><span>${W.bride}</span></h1>
+      <div class="pdf-par">
+        <div><b>Groom’s family</b>${W.groomParents}</div>
+        <div><b>Bride’s family</b>${W.brideParents}</div>
+      </div>
       <p class="small">${W.dateText}</p>
       <p>${W.eventName} · ${W.timeText}</p>
-      <p class="big-text venue">${W.venueName}</p>
+      <p class="big-text">${W.venueName}</p>
       <p class="note">${W.venueAddress}</p>
+      <span id="pdfDir" class="pdf-btn">Get directions</span>
       <p class="script">${W.closing}</p>`;
     document.body.appendChild(card);
     await document.fonts.ready;
-    const canvas = await html2canvas(card, { scale: 2, backgroundColor: '#fbf9f4' });
+
+    // Find where the "Get directions" button sits so it can be a tappable link inside the PDF
+    const box = card.getBoundingClientRect(), btnBox = $('#pdfDir').getBoundingClientRect();
+    const mm = 210 / box.width;                                  // pixels -> millimetres (A4 is 210 mm wide)
+    const link = { x: (btnBox.left - box.left) * mm, y: (btnBox.top - box.top) * mm,
+                   w: btnBox.width * mm, h: btnBox.height * mm };
+
+    const canvas = await html2canvas(card, { scale: 2, backgroundColor: '#f7f4ec' });
     card.remove();
     const pdf = new jspdf.jsPDF('p', 'mm', 'a4');
     pdf.addImage(canvas.toDataURL('image/jpeg', 0.95), 'JPEG', 0, 0, 210, 297);
+    pdf.link(link.x, link.y, link.w, link.h, { url: $('#dir').href });   // tap in the PDF -> Google Maps directions
     pdf.save('Wedding-Invitation.pdf');
   } catch (err) {
     alert('Sorry, the PDF could not be created. Please try again.');
