@@ -37,8 +37,8 @@ body.lock{overflow:hidden}
 .explore .ic{width:1.5em;height:1.5em;animation:bob 1.8s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(5px)}}
 .nav{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem;margin-top:.6rem}
-.nav a{display:flex;flex-direction:column;align-items:center;gap:.35rem;padding:.7rem .2rem;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.85);color:var(--sage);text-decoration:none;font:500 .62rem 'Jost',sans-serif;letter-spacing:.14em;text-transform:uppercase}
-.nav a .ic{width:22px;height:22px;color:var(--gold)}
+.nav a{display:flex;flex-direction:column;align-items:center;gap:.35rem;padding:0;border:0;background:none;color:var(--sage);text-decoration:none;font:500 .62rem 'Jost',sans-serif;letter-spacing:.14em;text-transform:uppercase}
+.nav a .ic{box-sizing:content-box;width:20px;height:20px;padding:13px;border-radius:50%;background:var(--sage);color:#fff;box-shadow:0 4px 10px rgba(77,107,93,.3)}
 .nav a:active{transform:scale(.97)}
 
 /* ===== Icons ===== */
@@ -57,8 +57,9 @@ body.lock{overflow:hidden}
 .hero{text-align:center;padding:4rem 1.2rem 5.5rem;
   background:url(assets/mosque.webp) center bottom/min(100%,430px) auto no-repeat,
              url(assets/florals.webp) center top/min(100%,430px) auto no-repeat}
-.count{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem}
-.count div{border:1px solid var(--line);background:rgba(255,255,255,.8);border-radius:12px;padding:.6rem 0}
+.count{display:grid;grid-template-columns:repeat(4,1fr);max-width:340px;margin:.3rem auto 0}
+.count div{position:relative;padding:.2rem 0}
+.count div+div::before{content:"";position:absolute;left:0;top:18%;height:64%;width:1px;background:var(--gold);opacity:.4}
 .count b{display:block;font-size:1.7rem;font-weight:600;color:var(--sage)}
 .count small{font-size:.58rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
 
@@ -89,10 +90,12 @@ footer{padding:2rem 1.4rem 5rem;text-align:center}
 #cover .btn{margin-top:1.4rem;animation:fade 2.4s ease-in-out infinite}
 @keyframes fade{50%{opacity:.5}}
 
-/* ===== Music buttons ===== */
-#music{position:fixed;bottom:12px;right:max(12px,calc(50% - 203px));z-index:40;display:flex;gap:.4rem}
-#music button,#music label{width:40px;height:40px;border-radius:50%;border:1px solid var(--gold);background:var(--card);color:var(--gold);display:flex;align-items:center;justify-content:center;cursor:pointer}
-#music .ic{width:18px;height:18px;margin:0}
+/* ===== Floating buttons: music (bottom-left) and back-to-top (bottom-right) ===== */
+#music{position:fixed;bottom:12px;left:max(12px,calc(50% - 203px));z-index:40}
+#top{position:fixed;bottom:12px;right:max(12px,calc(50% - 203px));z-index:40;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+#top.show{opacity:1;visibility:visible}
+#music button,#top{width:40px;height:40px;border-radius:50%;border:1px solid var(--gold);background:var(--card);color:var(--gold);display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 4px 12px rgba(110,90,50,.15)}
+#music .ic,#top .ic{width:18px;height:18px;margin:0}
 #music button.on{background:var(--sage);border-color:var(--sage);color:#fff}
 
 /* ===== Soft fade-in on scroll (cheap: opacity + transform only) ===== */
@@ -129,6 +132,6 @@ footer{padding:2rem 1.4rem 5rem;text-align:center}
   #cover{background-size:min(100%,860px) auto,min(100%,860px) auto,auto}
   #cover .frame{max-width:520px;padding:4.6rem 2rem 2.6rem}
   #cover .names{font-size:4.4rem}
-  #music{right:1.2rem}
+  #music{left:1.2rem}#top{right:1.2rem}
   footer{padding-bottom:4rem}
 }

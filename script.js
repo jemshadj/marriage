@@ -77,24 +77,19 @@ $('#ics').onclick = () => {
   a.click();
 };
 
-/* ---- 8. Music ---- */
+/* ---- 8. Music (plays only the file named in wedding.js, from the assets folder) ---- */
 const aud = $('#aud');
 aud.volume = 0.4;
-if (W.music) {
-  aud.src = W.music;
-  aud.onerror = () => { aud.removeAttribute('src'); aud.load(); };   // file missing -> ignore
-}
+function hideMusic() { $('#music').style.display = 'none'; }   // no file / cannot play -> hide the button
+if (W.music) { aud.src = W.music; aud.onerror = hideMusic; } else { hideMusic(); }
 function playMusic() { if (aud.src) aud.play().catch(() => {}); }
 aud.onplay  = () => $('#play').classList.add('on');      // button turns green while playing
 aud.onpause = () => $('#play').classList.remove('on');
-$('#play').onclick = () => {
-  if (!aud.src) return $('#upload').click();
-  aud.paused ? playMusic() : aud.pause();
-};
-$('#upload').onchange = e => {
-  const file = e.target.files[0];
-  if (file) { aud.src = URL.createObjectURL(file); playMusic(); }
-};
+$('#play').onclick = () => aud.paused ? playMusic() : aud.pause();
+
+/* ---- 8b. Back to top button (appears after scrolling down) ---- */
+addEventListener('scroll', () => $('#top').classList.toggle('show', scrollY > 400), { passive: true });
+$('#top').onclick = () => scrollTo({ top: 0, behavior: 'smooth' });
 
 /* ---- 9. PDF download (libraries load only when the button is pressed) ---- */
 const loadScript = src => new Promise((ok, fail) => {

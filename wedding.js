@@ -47,6 +47,6 @@ window.WEDDING = {
 
   /* ---------- Music ---------- */
   // Put your MP3 in the "assets" folder and keep this name (or change it).
-  // If the file is missing, guests can still upload a song with the ⬆ button.
+  // If the file is missing, the music button is simply hidden.
   music: "assets/wedding-music.mp3"
 };
