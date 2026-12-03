@@ -34,6 +34,10 @@ window.WEDDING = {
   venueAddress: "Street, town, district, state",
   mapsUrl: "",
 
+  // Upload an MP3 to assets/wedding-music.mp3, then change this path as needed.
+  musicUrl: "assets/wedding-music.mp3",
+  musicVolume: 0.22,
+
   // Families
   groomName: "Groom's full name",
   groomParents: "Son of [Father's name] & [Mother's name]",
