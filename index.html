@@ -14,7 +14,7 @@
   <script src="script.js" defer></script>
 </head>
 <body class="cover-active">
-  <section class="invitation-cover" id="invitation-cover" aria-label="Wedding invitation cover">
+  <section class="invitation-cover" id="invitation-cover" aria-label="Tap anywhere to open the wedding invitation">
     <div class="cover-photo"></div>
     <div class="cover-wash"></div>
     <div class="cover-frame"></div>
@@ -34,6 +34,8 @@
   </section>
 
   <div class="invitation-site" id="invitation-site" aria-hidden="true">
+    <audio id="background-music" loop preload="none"></audio>
+    <div class="music-control" id="music-control" hidden><button type="button" id="music-toggle" aria-label="Play background music" aria-pressed="false"><span id="music-icon">♫</span><span id="music-label">PLAY MUSIC</span></button><label class="volume-control" for="music-volume"><span>VOL</span><input id="music-volume" type="range" min="0" max="1" step="0.05" value="0.25"></label></div>
     <header class="site-header">
       <a class="brand" href="#home"><span class="brand-mark">✳</span><span id="brand-label">Faris & Amira</span></a>
       <button class="menu-toggle" id="menu-toggle" aria-label="Open navigation" aria-expanded="false">☰</button>
@@ -56,6 +58,12 @@
         </div>
       </section>
 
+      <section class="countdown-band reveal" id="countdown-section">
+        <div class="countdown-heading"><p class="eyebrow light">COUNTING DOWN TO OUR BIG DAY</p><h2 id="countdown-title">The celebration is getting closer</h2></div>
+        <div class="countdown" aria-label="Wedding countdown">
+          <div><strong id="days">00</strong><span>DAYS</span></div><b>:</b><div><strong id="hours">00</strong><span>HOURS</span></div><b>:</b><div><strong id="minutes">00</strong><span>MINUTES</span></div><b>:</b><div><strong id="seconds">00</strong><span>SECONDS</span></div>
+        </div>
+      </section>
       <section class="intro section reveal" id="story">
         <p class="eyebrow">A NEW CHAPTER BEGINS</p>
         <p class="intro-arabic" id="intro-arabic" lang="ar" dir="rtl">وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا</p>
@@ -65,12 +73,6 @@
         <div class="ornament">✳ <span>✧</span> ✳</div>
       </section>
 
-      <section class="countdown-band reveal" id="countdown-section">
-        <div class="countdown-heading"><p class="eyebrow light">COUNTING DOWN TO OUR BIG DAY</p><h2 id="countdown-title">The celebration is getting closer</h2></div>
-        <div class="countdown" aria-label="Wedding countdown">
-          <div><strong id="days">00</strong><span>DAYS</span></div><b>:</b><div><strong id="hours">00</strong><span>HOURS</span></div><b>:</b><div><strong id="minutes">00</strong><span>MINUTES</span></div><b>:</b><div><strong id="seconds">00</strong><span>SECONDS</span></div>
-        </div>
-      </section>
 
       <section class="details section reveal" id="details">
         <p class="eyebrow">SAVE THE DATE</p><h2>A day to <em>remember</em></h2>
