@@ -13,9 +13,15 @@ W.timeText = `${hh % 12 || 12}:${String(mm).padStart(2, '0')} ${hh < 12 ? 'AM' :
 W.dateText = new Date(`${W.date}T12:00:00`).toLocaleDateString('en-IN',
   { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
 
+/* Full names fall back to the short names when left empty in wedding.js */
+W.groomFull = W.groomFull || W.groom;
+W.brideFull = W.brideFull || W.bride;
+
 /* ---- 2. Put the text into the page (every data-k="name" element) ---- */
 document.querySelectorAll('[data-k]').forEach(el => el.textContent = W[el.dataset.k] || '');
-document.title = `${W.bride} & ${W.groom} · Wedding Invitation`;
+document.title = `${W.brideFull} & ${W.groomFull} · Wedding Invitation`;
+// Long names get a slightly smaller size so they never overflow
+document.querySelectorAll('.names').forEach(n => { if (n.textContent.length > 22) n.classList.add('long'); });
 
 /* ---- 3. Cover: tap to open (this also starts the music) ---- */
 $('#open').onclick = () => {
@@ -86,7 +92,7 @@ $('#dir').href = W.mapsUrl ||
 
 /* ---- 7. Save the date ---- */
 const stamp = d => d.toISOString().replace(/[-:]|\.\d{3}/g, '');       // 20261227T050000Z
-const title = `${W.eventName} of ${W.bride} & ${W.groom}`;
+const title = `${W.eventName} of ${W.brideFull} & ${W.groomFull}`;
 const place = `${W.venueName}, ${W.venueAddress}`;
 
 // Google Calendar (opens the Google Calendar app/site with everything filled in)
@@ -152,7 +158,7 @@ $('#pdf').onclick = async e => {
       <p class="ar pdf-verse">${W.verseArabic.split(' ').slice(0, 8).join(' ')} …</p>
       <p class="ref">${W.verseRef}</p>
       <p class="note">${W.invitationIntro}</p>
-      <h1 class="names"><span>${W.bride}</span><i>&amp;</i><span>${W.groom}</span></h1>
+      <h1 class="names"><span>${W.brideFull}</span><i>&amp;</i><span>${W.groomFull}</span></h1>
       <div class="pdf-par">
         <div><b>Bride’s family</b>${W.brideParents}<em>${W.brideAddress || ''}</em></div>
         <div><b>Groom’s family</b>${W.groomParents}<em>${W.groomAddress || ''}</em></div>

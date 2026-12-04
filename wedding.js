@@ -6,8 +6,13 @@
 window.WEDDING = {
 
   /* ---------- Couple ---------- */
+  // SHORT names - shown on the cover (keep it simple: first, middle or last name only)
   groom: "Mishal",
   bride: "Reshma",
+  // FULL names (or name + initial) - shown on the opening page, the PDF and the calendar reminder.
+  // Leave "" to use the short names above.
+  groomFull: "",    // e.g. "Mishal M"  or  "Mishal Minhaj"
+  brideFull: "",    // e.g. "Reshma J"  or  "Reshma Jalaludeen"
   groomParents: "S/o M. K. Minhaj & Dr. P. A. Sherina ",      // EXAMPLE
   brideParents: "D/o Jalaludeen M & Sajina Begam A", // EXAMPLE
   groomAddress: "Muthalper House, Palace Road, Chalakudy",   // type the groom's home address here (leave "" to hide it)
@@ -31,7 +36,7 @@ window.WEDDING = {
   /* ---------- Wording ---------- */
   salaamArabic: "السلام عليكم ورحمة الله وبركاته",
   salaamText: "Assalamu Alaikum Warahmatullahi Wabarakatuhu",
-  invitationIntro: "With the grace of Almighty Allah and the blessings of our elders, we joyfully invite you and your family to the Nikah ceremony of our beloved",
+  invitationIntro: "With the grace of Almighty Allah and the blessings of our elders, we joyfully invite you and your family to the Nikah ceremony of our beloved children",
   invitationOutro: "Your presence and duas will make our joy complete. May Allah bless them with love, mercy and barakah. Ameen.",
   closing: "With love, the families",
 
