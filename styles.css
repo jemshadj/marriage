@@ -90,13 +90,12 @@ footer{padding:2rem 1.4rem 5rem;text-align:center}
 #cover .btn{margin-top:1.4rem;animation:fade 2.4s ease-in-out infinite}
 @keyframes fade{50%{opacity:.5}}
 
-/* ===== Floating buttons: music (bottom-left) and back-to-top (bottom-right) ===== */
-#music{position:fixed;bottom:12px;left:max(12px,calc(50% - 203px));z-index:40}
-#top{position:fixed;bottom:12px;right:max(12px,calc(50% - 203px));z-index:40;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
-#top.show{opacity:1;visibility:visible}
-#music button,#top{width:40px;height:40px;border-radius:50%;border:1px solid var(--gold);background:var(--card);color:var(--gold);display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 4px 12px rgba(110,90,50,.15)}
-#music .ic,#top .ic{width:18px;height:18px;margin:0}
+/* ===== Mute button (bottom-right, always visible). Green = sound on ===== */
+#music{position:fixed;bottom:12px;right:max(12px,calc(50% - 203px));z-index:40}
+#music button{width:40px;height:40px;border-radius:50%;border:1px solid var(--gold);background:var(--card);color:var(--gold);display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 4px 12px rgba(110,90,50,.15)}
+#music .ic{width:18px;height:18px;margin:0}
 #music button.on{background:var(--sage);border-color:var(--sage);color:#fff}
+#top{margin-top:1.6rem}   /* "Back to top" button at the end of the page, centred */
 
 /* ===== Soft fade-in on scroll (cheap: opacity + transform only) ===== */
 .rv{opacity:0;transform:translateY(14px);transition:opacity .7s,transform .7s}
@@ -132,6 +131,6 @@ footer{padding:2rem 1.4rem 5rem;text-align:center}
   #cover{background-size:min(100%,860px) auto,min(100%,860px) auto,auto}
   #cover .frame{max-width:520px;padding:4.6rem 2rem 2.6rem}
   #cover .names{font-size:4.4rem}
-  #music{left:1.2rem}#top{right:1.2rem}
+  #music{right:1.2rem}
   footer{padding-bottom:4rem}
 }

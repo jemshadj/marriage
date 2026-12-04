@@ -15,13 +15,14 @@ W.dateText = new Date(`${W.date}T12:00:00`).toLocaleDateString('en-IN',
 
 /* ---- 2. Put the text into the page (every data-k="name" element) ---- */
 document.querySelectorAll('[data-k]').forEach(el => el.textContent = W[el.dataset.k] || '');
-document.title = `${W.groom} & ${W.bride} · Wedding Invitation`;
+document.title = `${W.bride} & ${W.groom} · Wedding Invitation`;
 
 /* ---- 3. Cover: tap to open (this also starts the music) ---- */
 $('#open').onclick = () => {
   $('#cover').classList.add('open');
   document.body.classList.remove('lock');
   playMusic();
+  if (Date.now() >= start || location.search.includes('popper')) popper();   // add ?popper to the link to preview it
 };
 
 /* ---- 4. Fade-in when scrolling ---- */
@@ -36,15 +37,48 @@ function setNum(id, n) {
   const text = String(n).padStart(2, '0');
   if (shown[id] !== text) { $('#' + id).textContent = text; shown[id] = text; }
 }
+let ended = Date.now() >= start;   // true if the wedding time had already passed when the page loaded
 function tick() {
   const t = Math.max(0, start - Date.now());
   setNum('d', Math.floor(t / 864e5));
   setNum('h', Math.floor(t / 36e5) % 24);
   setNum('m', Math.floor(t / 6e4) % 60);
   setNum('s', Math.floor(t / 1e3) % 60);
-  if (t === 0) $('#done').textContent = 'Alhamdulillah, our special day is here.';
+  if (t === 0) {
+    $('#done').textContent = 'Alhamdulillah, our special day is here.';
+    if (!ended) { ended = true; popper(); }                    // countdown just reached zero -> party popper
+  }
 }
 tick(); setInterval(tick, 1000);
+
+/* ---- 5b. Party popper: a short confetti burst from both bottom corners, then it removes itself ---- */
+function popper() {
+  const cv = document.createElement('canvas'), ctx = cv.getContext('2d');
+  cv.width = innerWidth; cv.height = innerHeight;
+  cv.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;z-index:60;pointer-events:none';
+  document.body.appendChild(cv);
+  const colors = ['#e9a3ac', '#f4c6ba', '#d9788a', '#e6c46c', '#a98a4a', '#9fbfae', '#4d6b5d', '#ffffff'];
+  const bits = [];
+  for (const fromRight of [false, true]) {
+    for (let i = 0; i < 80; i++) {
+      const angle = (fromRight ? 1.25 : 1.75) * Math.PI + (Math.random() - .5) * .9;   // shoot up and inward
+      const speed = 11 + Math.random() * 12;
+      bits.push({ x: fromRight ? cv.width : 0, y: cv.height, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed,
+        w: 6 + Math.random() * 6, h: 4 + Math.random() * 5, r: Math.random() * 6, vr: (Math.random() - .5) * .4,
+        c: colors[Math.random() * colors.length | 0] });
+    }
+  }
+  const t0 = performance.now();
+  (function frame(now) {
+    ctx.clearRect(0, 0, cv.width, cv.height);
+    for (const b of bits) {
+      b.vy += .35; b.vx *= .985; b.x += b.vx; b.y += b.vy; b.r += b.vr;   // gravity + air drag + spin
+      ctx.save(); ctx.translate(b.x, b.y); ctx.rotate(b.r);
+      ctx.fillStyle = b.c; ctx.fillRect(-b.w / 2, -b.h / 2, b.w, b.h); ctx.restore();
+    }
+    if (now - t0 < 4500) requestAnimationFrame(frame); else cv.remove();   // stops after 4.5 seconds
+  })(t0);
+}
 
 /* ---- 6. Directions (Google Maps) ---- */
 $('#dir').href = W.mapsUrl ||
@@ -52,7 +86,7 @@ $('#dir').href = W.mapsUrl ||
 
 /* ---- 7. Save the date ---- */
 const stamp = d => d.toISOString().replace(/[-:]|\.\d{3}/g, '');       // 20261227T050000Z
-const title = `${W.eventName} of ${W.groom} & ${W.bride}`;
+const title = `${W.eventName} of ${W.bride} & ${W.groom}`;
 const place = `${W.venueName}, ${W.venueAddress}`;
 
 // Google Calendar (opens the Google Calendar app/site with everything filled in)
@@ -83,12 +117,20 @@ aud.volume = 0.4;
 function hideMusic() { $('#music').style.display = 'none'; }   // no file / cannot play -> hide the button
 if (W.music) { aud.src = W.music; aud.onerror = hideMusic; } else { hideMusic(); }
 function playMusic() { if (aud.src) aud.play().catch(() => {}); }
-aud.onplay  = () => $('#play').classList.add('on');      // button turns green while playing
-aud.onpause = () => $('#play').classList.remove('on');
-$('#play').onclick = () => aud.paused ? playMusic() : aud.pause();
 
-/* ---- 8b. Back to top button (appears after scrolling down) ---- */
-addEventListener('scroll', () => $('#top').classList.toggle('show', scrollY > 400), { passive: true });
+// Bottom-right button: speaker = sound on (green), crossed speaker = muted / not playing
+function showState() {
+  const sound = !aud.paused && !aud.muted;
+  $('#play').classList.toggle('on', sound);
+  $('#play use').setAttribute('href', sound ? '#i-vol' : '#i-mute');
+}
+aud.onplay = aud.onpause = aud.onvolumechange = showState;
+$('#play').onclick = () => {
+  if (aud.paused) { aud.muted = false; playMusic(); }   // not playing yet -> start it
+  else aud.muted = !aud.muted;                          // playing -> mute / unmute
+};
+
+/* ---- 8b. "Back to top" button at the end of the page ---- */
 $('#top').onclick = () => scrollTo({ top: 0, behavior: 'smooth' });
 
 /* ---- 9. PDF download (libraries load only when the button is pressed) ---- */
@@ -110,10 +152,10 @@ $('#pdf').onclick = async e => {
       <p class="ar pdf-verse">${W.verseArabic.split(' ').slice(0, 8).join(' ')} …</p>
       <p class="ref">${W.verseRef}</p>
       <p class="note">${W.invitationIntro}</p>
-      <h1 class="names"><span>${W.groom}</span><i>&amp;</i><span>${W.bride}</span></h1>
+      <h1 class="names"><span>${W.bride}</span><i>&amp;</i><span>${W.groom}</span></h1>
       <div class="pdf-par">
-        <div><b>Groom’s family</b>${W.groomParents}<em>${W.groomAddress || ''}</em></div>
         <div><b>Bride’s family</b>${W.brideParents}<em>${W.brideAddress || ''}</em></div>
+        <div><b>Groom’s family</b>${W.groomParents}<em>${W.groomAddress || ''}</em></div>
       </div>
       <p class="small">${W.dateText}</p>
       <p>${W.eventName} · ${W.timeText}</p>
