@@ -64,7 +64,7 @@ window.WEDDING = {
   music: "assets/wedding-music.mp3",
 
   /* ---------- Pictures: set a line to false to switch that picture off and get the plain design back ---------- */
-  coverFlowers: true,    // flower background on the cover page
+  coverArt: true,        // gold star pattern turning slowly on the cover. false = plain soft background
   photoBand: false,       // the hands photo section on the main page
   footerPhoto: false,     // soft hands photo behind the closing dua at the bottom
   photoCaption: ""    // text on the photo section ("" = no text)

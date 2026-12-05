@@ -6,7 +6,7 @@ const W = window.WEDDING;
 const $ = s => document.querySelector(s);
 
 /* ---- 0. Pictures on/off - set in wedding.js (false = plain design without that picture) ---- */
-if (W.coverFlowers !== false) document.body.classList.add('img-cover');
+if (W.coverArt !== false)     document.body.classList.add('img-cover');
 if (W.photoBand !== false)    document.body.classList.add('img-band');
 if (W.footerPhoto !== false)  document.body.classList.add('img-footer');
 
