@@ -34,7 +34,7 @@ $('#mono').innerHTML = `${W.bride.trim()[0].toUpperCase()}<i>&amp;</i>${W.groom.
 
 /* Optional family details: post office, PIN and phone (hidden when empty in wedding.js) */
 const moreLines = (post, pin, phone) => [
-  [post && 'Post Office: ' + post, pin && 'PIN: ' + pin].filter(Boolean).join(' · '),
+  [post && 'P.O: ' + post, pin && 'PIN: ' + pin].filter(Boolean).join(' · '),
   phone && 'Phone: ' + phone
 ].filter(Boolean);
 function fillMore(el, post, pin, phone) {
