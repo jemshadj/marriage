@@ -19,7 +19,7 @@ window.WEDDING = {
   brideAddress: "Baithul Noor, E K Nagar, Illiyamkadu, Peruvemba",   // type the bride's home address here (leave "" to hide it)
   // OPTIONAL extra details for each family. Leave "" to hide a line. Several phone numbers: separate with commas.
   groomPostOffice: "",   groomPin: "",   groomPhone: "",     // e.g. "Chalakudy",  "680307",  "+91 98765 43210"
-  bridePostOffice: "",   bridePin: "",   bridePhone: "",
+  bridePostOffice: "Peruvemba",   bridePin: "678531",   bridePhone: "+91-8547928896",
 
   /* ---------- Date & time (used by countdown, calendar and PDF) ---------- */
   eventName: "Nikah",
@@ -46,7 +46,7 @@ window.WEDDING = {
   /* ---------- "Best compliments from" (bottom of the page) ---------- */
   // Leave the list empty [] and the whole section stays hidden. Add one name or line per item:
   complimentsTitle: "Best Compliments From",
-  compliments: [],      // e.g. ["Our dear relatives and friends", "Neighbours and well-wishers"]
+  compliments: ["Our dear relatives and friends", "Neighbours and well-wishers"],      // e.g. ["Our dear relatives and friends", "Neighbours and well-wishers"]
 
   /* ---------- Quran verse (main) ---------- */
   verseArabic: "وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً ۚ إِنَّ فِي ذَٰلِكَ لَآيَاتٍ لِّقَوْمٍ يَتَفَكَّرُونَ",
