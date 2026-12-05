@@ -37,7 +37,7 @@ window.WEDDING = {
   salaamArabic: "السلام عليكم ورحمة الله وبركاته",
   salaamText: "Assalamu Alaikum Warahmatullahi Wabarakatuhu",
   invitationIntro: "With the grace of Almighty Allah and the blessings of our elders, we joyfully invite you and your family to the Nikah ceremony of our beloved children",
-  invitationOutro: "Your presence and duas will make our joy complete. May Allah bless them with love, mercy and barakah. Ameen.",
+  invitationOutro: "Insha Allah, your presence and duas will make our joy complete. May Allah bless them with love, mercy and barakah. Ameen.",
   closing: "With love, the families",
 
   /* ---------- Quran verse (main) ---------- */

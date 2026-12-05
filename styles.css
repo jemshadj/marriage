@@ -29,6 +29,7 @@ body.lock{overflow:hidden}
 .small,.ref,.btn,.count small,.two b{font-family:'Jost',sans-serif}
 .small{font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin:.6rem 0}
 .note{color:var(--muted);margin:.8rem 0;font-style:italic}
+.note.invited{margin:.2rem 0 0;font-size:1.2rem;color:var(--sage)}
 .ref{display:inline-block;font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:.35rem .8rem;margin-top:.6rem}
 .script{font-family:'Pinyon Script',cursive;font-size:2.2rem;color:var(--gold);margin-top:1rem}
 .big-text{font-weight:600;font-size:1.35rem;color:var(--sage)}
