@@ -12,8 +12,6 @@
 
 <!-- Icon set (used below with <svg class="ic"><use href="#i-name"/></svg>) -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1111.2 3 7 7 0 0021 12.8z"/><path d="M17.5 3.5v3M16 5h3"/></symbol>
-  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></symbol>
   <symbol id="i-star" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12"/><rect x="6" y="6" width="12" height="12" transform="rotate(45 12 12)"/></symbol>
   <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 00-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 00-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 000-7.8z"/></symbol>
   <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
@@ -33,10 +31,9 @@
   <!-- COVER: tap to open -->
   <div id="cover">
     <div class="frame">
-      <div class="badge"><svg class="ic"><use href="#i-moon"/></svg></div>
       <p class="small">You are warmly invited</p>
       <p class="ar gold" style="font-size:1.9rem">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
-      <div class="div"><svg class="ic"><use href="#i-star"/></svg></div>
+      <div class="cover-line"></div>
       <h1 class="names"><span data-k="bride"></span><i>&amp;</i><span data-k="groom"></span></h1>
       <p class="small" data-k="dateText"></p>
       <button id="open" class="open-btn" aria-label="Open the invitation">
@@ -61,7 +58,6 @@
       <div><b id="s">00</b><small>Secs</small></div>
     </div>
     <p id="done" class="note"></p>
-    <p class="small menu-label">Menu</p>
     <nav class="menu" aria-label="Menu">
       <a href="#family">Family</a><a href="#date">Date</a><a href="#map">Map</a><a href="#save">Save</a>
     </nav>
