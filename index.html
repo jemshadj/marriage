@@ -34,11 +34,15 @@
   <div id="cover">
     <div class="frame">
       <div class="badge"><svg class="ic"><use href="#i-moon"/></svg></div>
-      <p class="ar gold" style="font-size:1.9rem">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
       <p class="small">You are warmly invited</p>
+      <p class="ar gold" style="font-size:1.9rem">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+      <div class="div"><svg class="ic"><use href="#i-star"/></svg></div>
       <h1 class="names"><span data-k="bride"></span><i>&amp;</i><span data-k="groom"></span></h1>
       <p class="small" data-k="dateText"></p>
-      <button id="open" class="btn"><svg class="ic"><use href="#i-mail"/></svg>Tap to open</button>
+      <button id="open" class="open-btn" aria-label="Open the invitation">
+        <span class="seal"><span id="mono"></span></span>
+        <span class="small">Tap to open</span>
+      </button>
     </div>
   </div>
 
@@ -57,8 +61,9 @@
       <div><b id="s">00</b><small>Secs</small></div>
     </div>
     <p id="done" class="note"></p>
-    <nav class="ribbon" aria-label="Sections">
-      <a href="#family">Family</a><i></i><a href="#date">Date</a><i></i><a href="#map">Map</a><i></i><a href="#save">Save</a>
+    <p class="small menu-label">Menu</p>
+    <nav class="menu" aria-label="Menu">
+      <a href="#family">Family</a><a href="#date">Date</a><a href="#map">Map</a><a href="#save">Save</a>
     </nav>
     <a class="cue" href="#family" aria-label="Scroll down"><span>Scroll</span><i></i></a>
   </section>
