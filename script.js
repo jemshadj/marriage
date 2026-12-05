@@ -23,6 +23,9 @@ document.title = `${W.brideFull} & ${W.groomFull} · Wedding Invitation`;
 // Long names get a slightly smaller size so they never overflow
 document.querySelectorAll('.names').forEach(n => { if (n.textContent.length > 22) n.classList.add('long'); });
 
+/* Opening page: its parts glide in one after another once the cover opens */
+document.querySelectorAll('.hero > *').forEach((el, i) => el.style.transitionDelay = (0.35 + i * 0.11) + 's');
+
 /* ---- 3. Cover: tap to open (this also starts the music) ---- */
 $('#open').onclick = () => {
   $('#cover').classList.add('open');
