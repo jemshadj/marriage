@@ -5,6 +5,11 @@
 const W = window.WEDDING;
 const $ = s => document.querySelector(s);
 
+/* ---- 0. Pictures on/off - set in wedding.js (false = plain design without that picture) ---- */
+if (W.coverFlowers !== false) document.body.classList.add('img-cover');
+if (W.photoBand !== false)    document.body.classList.add('img-band');
+if (W.footerPhoto !== false)  document.body.classList.add('img-footer');
+
 /* ---- 1. Work out date / time text from wedding.js ---- */
 const start = new Date(`${W.date}T${W.time}:00${W.timezone}`);        // exact moment
 const end   = new Date(+start + W.durationHours * 3600e3);

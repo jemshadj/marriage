@@ -61,5 +61,11 @@ window.WEDDING = {
   /* ---------- Music ---------- */
   // Put your MP3 in the "assets" folder and keep this name (or change it).
   // If the file is missing, the music button is simply hidden.
-  music: "assets/wedding-music.mp3"
+  music: "assets/wedding-music.mp3",
+
+  /* ---------- Pictures: set a line to false to switch that picture off and get the plain design back ---------- */
+  coverFlowers: true,    // flower background on the cover page
+  photoBand: true,       // the hands photo section on the main page
+  footerPhoto: true,     // soft hands photo behind the closing dua at the bottom
+  photoCaption: "Together, Insha Allah"    // text on the photo section ("" = no text)
 };
