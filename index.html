@@ -19,7 +19,6 @@
   <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0116 0z"/><circle cx="12" cy="10" r="3"/></symbol>
   <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 01-3.4 0"/></symbol>
   <symbol id="i-down" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></symbol>
-  <symbol id="i-top" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></symbol>
   <symbol id="i-vol" viewBox="0 0 24 24"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 010 7M19 5a10 10 0 010 14"/></symbol>
   <symbol id="i-mute" viewBox="0 0 24 24"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M23 9l-6 6M17 9l6 6"/></symbol>
   <symbol id="i-book" viewBox="0 0 24 24"><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2zM4 19.5A2.5 2.5 0 016.5 17H20"/></symbol>
@@ -74,8 +73,8 @@
     <div class="div"><svg class="ic"><use href="#i-star"/></svg></div>
     <p class="small">Our families</p>
     <div class="two">
-      <div><b>Bride’s family</b><span data-k="brideParents"></span><em class="addr" data-k="brideAddress"></em></div>
-      <div><b>Groom’s family</b><span data-k="groomParents"></span><em class="addr" data-k="groomAddress"></em></div>
+      <div><b>Bride’s family</b><span data-k="brideParents"></span><em class="addr" data-k="brideAddress"></em><em class="more" id="brideMore"></em></div>
+      <div><b>Groom’s family</b><span data-k="groomParents"></span><em class="addr" data-k="groomAddress"></em><em class="more" id="groomMore"></em></div>
     </div>
     <p class="note" data-k="invitationOutro"></p>
   </section>
@@ -114,6 +113,13 @@
     <p class="ref" data-k="verseRef"></p>
   </section>
 
+  <!-- BEST COMPLIMENTS FROM (stays hidden until you add names in wedding.js) -->
+  <section class="card rv" id="compliments" hidden>
+    <p class="small" data-k="complimentsTitle"></p>
+    <div class="div"><svg class="ic"><use href="#i-star"/></svg></div>
+    <div id="complimentsList"></div>
+  </section>
+
   <!-- FOOTER -->
   <footer class="rv">
     <svg class="ic big-ic"><use href="#i-mosque"/></svg>
@@ -121,7 +127,6 @@
     <p class="note" data-k="duaTranslation"></p>
     <p class="ref" data-k="duaRef"></p>
     <p class="script" data-k="closing"></p>
-    <button id="top" class="btn ghost"><svg class="ic"><use href="#i-top"/></svg>Back to top</button>
   </footer>
 
   <!-- MUSIC: plays the file named in wedding.js (from the assets folder) -->

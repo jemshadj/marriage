@@ -16,6 +16,7 @@ W.dateText = new Date(`${W.date}T12:00:00`).toLocaleDateString('en-IN',
 /* Full names fall back to the short names when left empty in wedding.js */
 W.groomFull = W.groomFull || W.groom;
 W.brideFull = W.brideFull || W.bride;
+W.complimentsTitle = W.complimentsTitle || 'Best Compliments From';
 
 /* ---- 2. Put the text into the page (every data-k="name" element) ---- */
 document.querySelectorAll('[data-k]').forEach(el => el.textContent = W[el.dataset.k] || '');
@@ -25,6 +26,32 @@ document.querySelectorAll('.names').forEach(n => { if (n.textContent.length > 22
 
 /* Cover seal: the couple's initials, bride first (e.g. R & M) */
 $('#mono').innerHTML = `${W.bride.trim()[0].toUpperCase()}<i>&amp;</i>${W.groom.trim()[0].toUpperCase()}`;
+
+/* Optional family details: post office, PIN and phone (hidden when empty in wedding.js) */
+const moreLines = (post, pin, phone) => [
+  [post && 'Post Office: ' + post, pin && 'PIN: ' + pin].filter(Boolean).join(' · '),
+  phone && 'Phone: ' + phone
+].filter(Boolean);
+function fillMore(el, post, pin, phone) {
+  const place = moreLines(post, pin, '')[0];
+  if (place) { const p = document.createElement('span'); p.textContent = place; el.appendChild(p); }
+  if (phone) {                                                   // phone numbers become tap-to-call links
+    const p = document.createElement('span'); p.append('Phone: ');
+    phone.split(',').forEach((n, i) => {
+      if (i) p.append(', ');
+      const a = document.createElement('a'); a.href = 'tel:' + n.replace(/[^\d+]/g, ''); a.textContent = n.trim(); p.append(a);
+    });
+    el.appendChild(p);
+  }
+}
+fillMore($('#brideMore'), W.bridePostOffice, W.bridePin, W.bridePhone);
+fillMore($('#groomMore'), W.groomPostOffice, W.groomPin, W.groomPhone);
+
+/* "Best compliments from": the section appears only when names are added in wedding.js */
+if (Array.isArray(W.compliments) && W.compliments.length) {
+  $('#compliments').hidden = false;
+  W.compliments.forEach(t => { const p = document.createElement('p'); p.className = 'comp'; p.textContent = t; $('#complimentsList').appendChild(p); });
+}
 
 /* Opening page: its parts glide in one after another once the cover opens */
 document.querySelectorAll('.hero > *').forEach((el, i) => el.style.transitionDelay = (0.35 + i * 0.11) + 's');
@@ -142,8 +169,6 @@ $('#play').onclick = () => {
   else aud.muted = !aud.muted;                          // playing -> mute / unmute
 };
 
-/* ---- 8b. "Back to top" button at the end of the page ---- */
-$('#top').onclick = () => scrollTo({ top: 0, behavior: 'smooth' });
 
 /* ---- 9. PDF download (libraries load only when the button is pressed) ---- */
 const loadScript = src => new Promise((ok, fail) => {
@@ -166,8 +191,8 @@ $('#pdf').onclick = async e => {
       <p class="note">${W.invitationIntro}</p>
       <h1 class="names"><span>${W.brideFull}</span><i>&amp;</i><span>${W.groomFull}</span></h1>
       <div class="pdf-par">
-        <div><b>Bride’s family</b>${W.brideParents}<em>${W.brideAddress || ''}</em></div>
-        <div><b>Groom’s family</b>${W.groomParents}<em>${W.groomAddress || ''}</em></div>
+        <div><b>Bride’s family</b>${W.brideParents}<em>${W.brideAddress || ''}</em><em>${moreLines(W.bridePostOffice, W.bridePin, W.bridePhone).join('<br>')}</em></div>
+        <div><b>Groom’s family</b>${W.groomParents}<em>${W.groomAddress || ''}</em><em>${moreLines(W.groomPostOffice, W.groomPin, W.groomPhone).join('<br>')}</em></div>
       </div>
       <p class="small">${W.dateText}</p>
       <p>${W.eventName} · ${W.timeText}</p>

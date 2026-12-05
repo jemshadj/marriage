@@ -17,6 +17,9 @@ window.WEDDING = {
   brideParents: "D/o Jalaludeen. M & Sajina Begam. A", // EXAMPLE
   groomAddress: "Muthalper House, Palace Road, Chalakudy",   // type the groom's home address here (leave "" to hide it)
   brideAddress: "Baithul Noor, E K Nagar, Illiyamkadu, Peruvemba",   // type the bride's home address here (leave "" to hide it)
+  // OPTIONAL extra details for each family. Leave "" to hide a line. Several phone numbers: separate with commas.
+  groomPostOffice: "",   groomPin: "",   groomPhone: "",     // e.g. "Chalakudy",  "680307",  "+91 98765 43210"
+  bridePostOffice: "",   bridePin: "",   bridePhone: "",
 
   /* ---------- Date & time (used by countdown, calendar and PDF) ---------- */
   eventName: "Nikah",
@@ -39,6 +42,11 @@ window.WEDDING = {
   invitationIntro: "With the grace of Almighty Allah and the blessings of our elders, we joyfully invite you and your family to the Nikah ceremony of our beloved children",
   invitationOutro: "Insha Allah, your presence and duas will make our joy complete. May Allah bless them with love, mercy and barakah. Ameen.",
   closing: "With love, the families",
+
+  /* ---------- "Best compliments from" (bottom of the page) ---------- */
+  // Leave the list empty [] and the whole section stays hidden. Add one name or line per item:
+  complimentsTitle: "Best Compliments From",
+  compliments: [],      // e.g. ["Our dear relatives and friends", "Neighbours and well-wishers"]
 
   /* ---------- Quran verse (main) ---------- */
   verseArabic: "وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً ۚ إِنَّ فِي ذَٰلِكَ لَآيَاتٍ لِّقَوْمٍ يَتَفَكَّرُونَ",
